@@ -11,13 +11,15 @@
 <link rel="icon" href="icon-192.png">
 <meta name="theme-color" content="#2b2118">
 <style>
-  :root{--bg:#f6efe2;--card:#fffaf1;--ink:#2b2118;--muted:#7a6a58;--line:#e6dac5;--gold:#b8862b;--soft:#f1e2bf;--accent:#7a3b2e;--ok:#4f7a3a;
+  :root{--bg:#f6efe2;--card:#fffaf1;--ink:#2b2118;--muted:#7a6a58;--line:#e6dac5;--gold:#b8862b;--soft:#f1e2bf;--accent:#7a3b2e;--ok:#4f7a3a;--on:#fff;--onA:#fff;
     --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-  @media (prefers-color-scheme:dark){body[data-theme=parchment]{--bg:#17130f;--card:#221c16;--ink:#f1e7d6;--muted:#a8977f;--line:#3a3027;--gold:#e0b35a;--soft:#3b2f1c;--accent:#e5a08f;--ok:#9cc483}}
+  @media (prefers-color-scheme:dark){body[data-theme=parchment]{--bg:#17130f;--card:#221c16;--ink:#f1e7d6;--muted:#a8977f;--line:#3a3027;--gold:#e0b35a;--soft:#3b2f1c;--accent:#e5a08f;--ok:#9cc483;--on:#2b2118;--onA:#2b2118}}
   body[data-theme=olive]{--bg:#eef0e4;--card:#fbfcf5;--ink:#24301c;--muted:#66705a;--line:#d9dfc8;--gold:#6f8a3a;--soft:#e2e9cf;--accent:#8a5a2b}
   body[data-theme=purple]{--bg:#f1ecf5;--card:#fcf9fe;--ink:#2a1d38;--muted:#6f5f80;--line:#e0d5ea;--gold:#7b4fa8;--soft:#e9dcf5;--accent:#b8862b}
   body[data-theme=galilee]{--bg:#e8f2f5;--card:#f8fcfd;--ink:#13303a;--muted:#557884;--line:#cfe2e8;--gold:#1f7f99;--soft:#d3eaf0;--accent:#d17a4a}
-  body[data-theme=night]{--bg:#0f1424;--card:#182036;--ink:#e8ecf8;--muted:#9aa5c4;--line:#2a3452;--gold:#e8c26a;--soft:#2b3150;--accent:#8fb1ff;--ok:#8fd49a}
+  body[data-theme=night]{--bg:#0f1424;--card:#182036;--ink:#e8ecf8;--muted:#9aa5c4;--line:#2a3452;--gold:#e8c26a;--soft:#2b3150;--accent:#8fb1ff;--ok:#8fd49a;--on:#1b1a24;--onA:#101a33}
+  body[data-theme=dawn]{--bg:#fbeee6;--card:#fffaf6;--ink:#3a2030;--muted:#85636c;--line:#f0d9cd;--gold:#b8503a;--soft:#f9ddcd;--accent:#7a3f6b}
+  body[data-theme=pomegranate]{--bg:#1d1016;--card:#2a1820;--ink:#f8e9ea;--muted:#bf9aa2;--line:#45293a;--gold:#f0917f;--soft:#43232f;--accent:#e8c26a;--ok:#a9cf8f;--on:#2a1016;--onA:#2a1016}
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans)}
   body{padding:env(safe-area-inset-top) 0 calc(80px + env(safe-area-inset-bottom));min-height:100vh;transition:background .3s}
@@ -27,15 +29,14 @@
   .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
   .row{display:flex;align-items:center;gap:8px} .between{justify-content:space-between} .wrap{flex-wrap:wrap}
   .btn{appearance:none;border:0;border-radius:14px;padding:14px 16px;font:600 16px var(--sans);background:var(--ink);color:var(--bg);width:100%;cursor:pointer;text-align:center;text-decoration:none;display:block}
-  .btn.gold{background:var(--gold);color:#fff} .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .btn.gold{background:var(--gold);color:var(--on)} .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
   .btn.sm{white-space:nowrap;padding:9px 12px;font-size:14px;width:auto;border-radius:11px;display:inline-block}
   .btn:active{transform:scale(.98)} .btn:disabled{opacity:.45}
   .chip{display:inline-flex;align-items:center;gap:5px;padding:7px 11px;border-radius:999px;background:var(--soft);font-weight:700;font-size:14px}
   .tag{display:inline-block;padding:3px 9px;border-radius:99px;background:var(--soft);font-size:12px;font-weight:600}
   .verse{font-family:var(--serif);font-size:21px;line-height:1.5;margin:8px 0 6px}
-  .ref{font-weight:700;color:var(--gold);letter-spacing:.05em;font-size:12px;text-transform:uppercase}
-  .banner{background:var(--accent);color:#fff;border-radius:14px;padding:12px 14px;margin-top:12px;font-weight:600;font-size:15px;animation:pulse 2.4s infinite}
-  @keyframes pulse{50%{opacity:.82}}
+  .ref{font-weight:700;color:var(--gold);font-size:14px}
+  .banner{background:var(--accent);color:var(--onA);border-radius:14px;padding:12px 14px;margin-top:12px;font-weight:600;font-size:15px}
   .step{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line)} .step:first-child{border-top:0}
   .num{flex:0 0 28px;height:28px;border-radius:50%;background:var(--soft);color:var(--gold);display:grid;place-items:center;font-weight:700;font-size:14px}
   .step.done .num{background:var(--ok);color:#fff}
@@ -51,7 +52,7 @@
   input,textarea,select{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:12px;font:16px var(--sans)}
   textarea{min-height:70px;resize:vertical;font-family:var(--serif);line-height:1.45}
   nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:6px 0 calc(6px + env(safe-area-inset-bottom));z-index:5}
-  nav button{background:none;border:0;color:var(--muted);font:600 11px var(--sans);display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 6px;cursor:pointer;position:relative}
+  nav button{background:none;border:0;color:var(--muted);font:600 11px var(--sans);display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 4px;min-width:50px;cursor:pointer;position:relative}
   nav button svg{width:24px;height:24px} nav button.on{color:var(--gold)}
   nav .dot{position:absolute;top:4px;right:10px;width:9px;height:9px;border-radius:50%;background:var(--accent);display:none}
   .view{display:none} .view.on{display:block;animation:fade .25s}
@@ -67,7 +68,7 @@
   .badge.got .b{background:linear-gradient(135deg,var(--gold),var(--accent));color:#fff} .badge.got{color:var(--ink)}
   .entry{border-top:1px solid var(--line);padding:12px 0} .entry:first-child{border-top:0}
   .entry summary{cursor:pointer;list-style:none} .entry summary::-webkit-details-marker{display:none}
-  .entry dt{font-size:12px;font-weight:700;color:var(--gold);margin-top:8px;text-transform:uppercase} .entry dd{margin:2px 0 0;font-family:var(--serif);white-space:pre-wrap}
+  .entry dt{font-size:12px;font-weight:700;color:var(--gold);margin-top:8px} .entry dd{margin:2px 0 0;font-family:var(--serif);white-space:pre-wrap}
   .w{display:inline-block;margin-right:.28em} .w.h{color:var(--gold);border-bottom:2px dotted var(--gold);cursor:pointer}
   .overlay{position:fixed;inset:0;background:rgba(15,10,5,.55);display:none;align-items:center;justify-content:center;z-index:20;padding:20px}
   .overlay.on{display:flex;animation:fade .25s} .overlay .card{max-width:380px;width:100%;text-align:center;max-height:85vh;overflow:auto}
@@ -85,7 +86,7 @@
   .game .ic{font-size:30px;width:52px;height:52px;border-radius:14px;background:var(--soft);display:grid;place-items:center}
   .grid{display:grid;gap:3px;user-select:none;-webkit-user-select:none;touch-action:manipulation;margin:10px auto}
   .grid button{aspect-ratio:1;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font:700 15px var(--sans);padding:0;cursor:pointer}
-  .grid button.sel{background:var(--accent);color:#fff} .grid button.f{background:var(--gold);color:#fff}
+  .grid button.sel{background:var(--accent);color:var(--onA)} .grid button.f{background:var(--gold);color:var(--on)}
   .words{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px} .words span{padding:4px 9px;border-radius:99px;background:var(--bg);font-size:13px;font-weight:600}
   .words span.f{text-decoration:line-through;opacity:.5}
   .tiles{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
@@ -97,6 +98,45 @@
   .rk{font-family:var(--serif);font-size:18px;font-weight:600}
   ol.howto{padding-left:20px;margin:6px 0} ol.howto li{margin:7px 0;line-height:1.45;font-size:14px}
   code{background:var(--bg);padding:1px 5px;border-radius:5px;font-size:13px}
+  button,summary{font-family:inherit} :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .sky{position:relative;overflow:hidden;border-radius:26px;background:linear-gradient(#141735,#3a3560 60%,#7a4f63);color:#fdf3dc;margin-top:4px}
+  .scene{position:absolute;inset:0;width:100%;height:100%} .stars{position:absolute;top:0;left:0;width:100%} .skyin{position:relative;z-index:1;padding:20px 18px 16px}
+  .sky h1{font-size:28px;line-height:1.15;max-width:66%} .sky .chip{background:rgba(255,243,208,.16);color:#fdf3dc}
+  #skyLine{font-family:var(--serif);font-size:16px;line-height:1.35;margin:14px 0 12px;max-width:50%;min-height:43px}
+  #lampSlot{position:absolute;right:-6px;top:62px;width:min(176px,41vw)} .lamp{width:100%;display:block;overflow:visible}
+  .lamp .flame{transform-origin:122px 58px;transform:scale(var(--f,0));transition:transform .8s cubic-bezier(.3,1.5,.5,1)} .lamp .glow{transform-origin:122px 44px;transform:scale(var(--f,0));transition:transform .8s}
+  .lamp .smoke{opacity:0} .lamp.out .smoke{opacity:.55} .lamp .flame path{transform-origin:122px 58px;animation:flick 2.6s ease-in-out infinite}
+  @keyframes flick{0%,100%{transform:scale(1)}35%{transform:scale(.96,1.05) skewX(1.5deg)}70%{transform:scale(1.03,.96) skewX(-1.5deg)}}
+  .stp{display:flex;flex-wrap:wrap;gap:5px} .stp span{border:1px solid rgba(253,243,220,.4);border-radius:99px;padding:4px 8px;font-size:12.5px;white-space:nowrap} .stp .ok{background:#f3b95f;border-color:#f3b95f;color:#2b1d12;font-weight:700}
+  .week{display:grid;grid-template-columns:repeat(7,1fr);margin-top:16px;text-align:center;font-size:12px} .week i{display:grid;place-items:center;width:26px;height:26px;margin:0 auto 4px;border-radius:50%;border:1.5px solid rgba(253,243,220,.38);font-style:normal;font-weight:700}
+  .week .y i{background:#f3b95f;border-color:#f3b95f;color:#2b1d12} .week .g i{border-style:dashed;border-color:#f3b95f} .week .t{font-weight:700} .week .t i{box-shadow:0 0 0 3px rgba(243,185,95,.35)}
+  .mi{font-size:28px;line-height:1;flex:none} .mtop{display:flex;gap:12px;align-items:flex-start} .mtop h2{margin-top:2px}
+  .feel{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px} .feel button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:11px 15px;font-size:15px;cursor:pointer}
+  .topics,.gtiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  .topic,.gt{display:flex;flex-direction:column;gap:3px;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:14px;cursor:pointer;font-size:15px} .topic b,.gt b{font-family:var(--serif);font-size:17px;margin-top:6px} .gl{color:var(--gold);font-weight:700;margin-top:auto;padding-top:4px}
+  .topic:active,.gt:active,.gotd:active{transform:scale(.98)}
+  .gotd{width:100%;display:flex;gap:16px;align-items:center;text-align:left;border:0;border-radius:20px;padding:20px 18px;background:linear-gradient(120deg,#232548,#6b4660);color:#fdf3dc;cursor:pointer} .gotd .mi{font-size:42px} .gotd b{display:block;font:600 23px var(--serif);margin:2px 0}
+  .msg{padding-top:18px} .msg h1{font-size:31px;line-height:1.15;margin:4px 0 18px;text-wrap:balance} .msg p{font-family:var(--serif);font-size:19px;line-height:1.55;margin:0 0 20px}
+  .msg blockquote{margin:0 0 22px;font-family:var(--serif);font-size:22px;line-height:1.42;color:var(--accent)} .msg cite{display:block;font:600 14px var(--sans);color:var(--muted);margin-top:10px} .msg cite a{color:var(--ink);margin-left:8px}
+  .do{background:var(--soft);border-radius:16px;padding:16px;margin-bottom:22px} .do p{margin:4px 0 0;font-size:18px} .msg .pray{font-style:italic;margin-top:4px}
+  .line{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);padding:13px 0;font-size:15px;cursor:pointer} .line:first-child{border-top:0}
+  .pr{display:flex;align-items:center;gap:8px;padding:9px 0;border-top:1px solid var(--line)} .pr:first-child{border-top:0} .pr>span{flex:1;overflow-wrap:anywhere} .x{border:0;background:none;color:var(--muted);font-size:22px;width:36px;height:40px;cursor:pointer}
+  .dots{display:flex;gap:6px;margin:6px 0} .dots i{flex:1;height:7px;border-radius:9px;background:var(--line)} .dots .now{background:var(--muted)} .dots .ok{background:var(--ok)} .dots .no{background:var(--accent)}
+  .q{padding:22px 18px} .qt{font-family:var(--serif);font-size:22px;line-height:1.4} .blank{display:inline-block;width:92px;border-bottom:3px solid var(--gold)}
+  .opts{display:grid;gap:9px} .opts.two{grid-template-columns:1fr 1fr} .opts button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:14px;font-size:16px;text-align:left;cursor:pointer;min-height:50px}
+  .opts .right,.keys .right{background:var(--ok);border-color:var(--ok);color:var(--card);font-weight:700} .opts .wrong{border-color:var(--accent);text-decoration:line-through;opacity:.65}
+  .note{font-size:15px;min-height:22px;margin:14px 0} .clue{font-family:var(--serif);font-size:19px;margin:0 0 8px;color:var(--muted)} .clue.new{color:var(--ink);font-size:21px}
+  .mem{display:grid;gap:8px;margin-top:12px} .mem button{border:0;padding:0;background:none;aspect-ratio:.86;perspective:600px;cursor:pointer} .mem .in{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .38s} .mem .up .in{transform:rotateY(180deg)}
+  .mem .bk,.mem .fr{position:absolute;inset:0;display:grid;place-items:center;border-radius:12px;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:5px;text-align:center} .mem .bk{background:linear-gradient(#232548,#6b4660);font-size:24px} .mem .fr{transform:rotateY(180deg);background:var(--card);border:1px solid var(--line);color:var(--ink);font:600 clamp(12px,3.6vw,16px)/1.2 var(--serif)} .mem .alt{background:var(--soft)} .mem .got .fr{box-shadow:inset 0 0 0 3px var(--ok)}
+  .lampbox{width:190px;margin:4px auto 0;padding:34px 0 4px} .hid{display:flex;justify-content:center;gap:5px;margin:14px 0} .hid span{flex:0 1 30px;border-bottom:3px solid var(--gold);text-align:center;font:700 clamp(16px,5.2vw,24px)/1.4 var(--serif)}
+  .keys{display:grid;grid-template-columns:repeat(7,1fr);gap:6px} .keys button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;height:46px;font-size:17px;font-weight:600;cursor:pointer;padding:0} .keys .wrong{opacity:.3}
+  .tline{margin:0 0 14px;padding:0 0 0 26px;font-family:var(--serif);font-size:17px;line-height:1.4} .tline li{padding:5px 0} .tline li::marker{color:var(--gold);font-weight:700}
+  .sg{border-top:1px solid var(--line)} .sg:first-child{border-top:0} .sg summary{display:flex;justify-content:space-between;align-items:center;padding:14px 0;cursor:pointer}
+  .road{list-style:none;margin:0;padding:0 0 0 26px;position:relative} .road li{position:relative;padding:0 0 18px} .road li::before{content:"";position:absolute;left:-25px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--line);z-index:1} .road li::after{content:"";position:absolute;left:-18px;top:12px;bottom:-6px;width:2px;background:var(--line)} .road li:last-child::after{display:none}
+  .road b{font-family:var(--serif);font-size:18px;display:block} .road span{font-size:14px;color:var(--muted);line-height:1.45} .road em{font-style:normal;color:var(--gold);white-space:nowrap} .road .far{opacity:.6} .road .past::before,.road .here::before{background:var(--gold);border-color:var(--gold)} .road .past::after{background:var(--gold)} .road .here::before{box-shadow:0 0 0 5px var(--soft)}
+  .big{font:700 34px var(--serif);margin:8px 0 2px;color:var(--gold)} .news{text-align:left;padding-left:20px;line-height:1.5} .news li{margin:6px 0}
+  #upd{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));max-width:536px;margin:auto;background:var(--ink);color:var(--bg);border-radius:16px;padding:12px 12px 12px 16px;display:none;align-items:center;justify-content:space-between;gap:10px;z-index:15} #upd.on{display:flex}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body data-theme="parchment">
@@ -104,20 +144,19 @@
 
 <!-- TODAY -->
 <section class="view on" id="v-today">
-  <div class="row between" style="margin-top:6px">
-    <div><div class="muted small" id="dateLine"></div><h1 id="greet">Welcome</h1></div>
-    <div class="row">
-      <span class="chip" title="Day streak">🔥 <span id="streakNum">0</span></span>
-      <span class="chip" title="Points">⭐ <span id="ptsNum">0</span></span>
+  <div class="sky">
+    <svg class="scene" viewBox="0 0 560 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 214q90-60 190-26t190-18 180 20v110H0z" fill="#2c2f52"/><path d="M0 250q130-50 280-18t280-16v84H0z" fill="#1c1d36"/></svg>
+    <svg class="stars" viewBox="0 0 360 200" aria-hidden="true"><g id="skyStars" fill="#fff3d0"></g></svg>
+    <div class="skyin">
+      <div class="small" id="dateLine"></div><h1 id="greet">Welcome</h1>
+      <div class="row" style="margin-top:10px"><span class="chip" title="Day streak">🔥 <span id="streakNum">0</span></span><span class="chip" title="Points">⭐ <span id="ptsNum">0</span></span></div>
+      <p id="skyLine"></p>
+      <div class="stp" id="steps"></div>
+      <div class="week" id="week"></div>
     </div>
+    <div id="lampSlot"></div>
   </div>
   <div class="banner" id="nag" style="display:none"></div>
-
-  <div class="card">
-    <div class="row between"><span class="ref">Next reward</span><span class="small muted" id="rankLine"></span></div>
-    <div class="bar" style="margin:10px 0 6px"><i id="rewardBar"></i></div>
-    <div class="small muted" id="rewardText"></div>
-  </div>
 
   <div class="card">
     <div class="row between"><span class="ref">Verse of the day</span><button class="btn ghost sm" id="memBtn">Memorize</button></div>
@@ -128,6 +167,8 @@
       <div class="row wrap"><button class="btn ghost sm" id="memLess">Show more</button><button class="btn gold sm" id="memMore">Hide more</button></div>
     </div>
   </div>
+
+  <div class="card" id="msgToday"></div>
 
   <div class="card" id="todayCard">
     <div class="step" id="s1"><div class="num">1</div><div style="flex:1">
@@ -163,6 +204,13 @@
       <button class="btn ghost sm" id="aheadBtn">Read ahead</button>
     </div>
   </div>
+
+  <div class="card">
+    <div class="row between"><span class="ref">Next reward</span><span class="small muted" id="rankLine"></span></div>
+    <div class="bar" style="margin:10px 0 6px"><i id="rewardBar"></i></div>
+    <div class="small muted" id="rewardText"></div>
+  </div>
+
 </section>
 
 <!-- PLAN -->
@@ -183,6 +231,24 @@
   <div id="planList"></div>
 </section>
 
+<!-- GROW -->
+<section class="view" id="v-grow">
+  <div id="growMenu">
+    <h1>Grow</h1>
+    <p class="muted" style="margin:4px 0 0">Short messages for your walk with God.</p>
+    <div class="card" id="growToday"></div>
+    <h2 style="margin-top:22px">How is your heart today?</h2>
+    <div class="feel" id="feel"></div>
+    <h2 style="margin-top:24px">Topics</h2>
+    <div class="topics" id="topics"></div>
+    <div class="card" style="margin-top:20px"><h2>Prayer list</h2>
+      <form class="row" id="prayForm" style="margin:10px 0 4px"><input id="prayIn" aria-label="Prayer request" placeholder="Who or what will you pray for?" style="min-width:0"><button class="btn gold sm" style="padding:13px 16px">Add</button></form>
+      <div id="prayList"></div></div>
+    <div class="card"><h2>Saved messages</h2><div id="savedMsgs"></div></div>
+  </div>
+  <div id="msgView" style="display:none"></div>
+</section>
+
 <!-- PLAY -->
 <section class="view" id="v-play">
   <div class="row between"><h1>Play</h1><span class="chip">⭐ <span id="ptsNum2">0</span></span></div>
@@ -193,13 +259,10 @@
   </div>
   <div id="playOpen">
     <div id="gameMenu">
-      <p class="muted small">Your first win in each game every day earns +5 ⭐. Spend points in the shop below to upgrade.</p>
-      <div class="games">
-        <div class="game" data-game="ws"><div class="ic">🔎</div><div style="flex:1"><h3>Word Search</h3><div class="small muted" id="wsLv"></div></div></div>
-        <div class="game" data-game="vb"><div class="ic">🧩</div><div style="flex:1"><h3>Verse Builder</h3><div class="small muted" id="vbLv"></div></div></div>
-        <div class="game" data-game="bo"><div class="ic">📚</div><div style="flex:1"><h3>Books in Order</h3><div class="small muted" id="boLv"></div></div></div>
-      </div>
-      <div class="card" style="margin-top:16px">
+      <p class="muted" style="margin:4px 0 12px">Every win earns points, as many times as you like. Your first win of the day in each game adds 5 more.</p>
+      <div id="gotd"></div>
+      <div class="gtiles" id="gtiles"></div>
+      <div class="card" style="margin-top:20px">
         <h2>Upgrade shop</h2>
         <div id="shop"></div>
       </div>
@@ -230,7 +293,11 @@
     <div class="stat"><b id="stCh">0</b><span>chapters</span></div>
     <div class="stat"><b id="stPts">0</b><span>points earned</span></div>
     <div class="stat"><b id="stShield">0</b><span>grace days</span></div>
+    <div class="stat"><b id="stWins">0</b><span>games won</span></div>
+    <div class="stat"><b id="stMsg">0</b><span>messages read</span></div>
+    <div class="stat"><b id="stPray">0</b><span>prayers answered</span></div>
   </div></div>
+  <div class="card"><h2>The road so far</h2><p class="muted small" id="roadNext" style="margin:4px 0 12px"></p><ol class="road" id="road"></ol></div>
   <div class="card"><h3>Last 12 weeks</h3><div class="heat" id="heat"></div>
     <p class="small muted" style="margin:8px 0 0">Gold = read · dashed = covered by a Grace Day</p></div>
   <div class="card"><h3 style="margin-bottom:12px">Milestones</h3><div class="badges" id="badges"></div></div>
@@ -275,6 +342,7 @@
     <div class="row wrap">
       <button class="btn ghost sm" id="exportBtn">Copy backup</button>
       <button class="btn ghost sm" id="importBtn">Restore backup</button>
+      <button class="btn ghost sm" id="checkBtn">Check for updates</button>
     </div>
     <button class="btn ghost sm" id="resetBtn" style="margin-top:12px;color:var(--accent)">Erase everything</button>
   </div>
@@ -284,13 +352,15 @@
 <nav>
   <button data-v="today" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>Today<i class="dot" id="navDot"></i></button>
   <button data-v="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>Plan</button>
+  <button data-v="grow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V11M12 13c0-5-3-8-9-8 0 6 3 8 9 8zM12 11c0-4 3-7 9-7 0 5-3 7-9 7z"/></svg>Grow</button>
   <button data-v="play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/></svg>Play</button>
   <button data-v="journal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Journal</button>
   <button data-v="journey"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M7 15l4-4 3 3 5-6"/></svg>Journey</button>
 </nav>
 
 <div class="overlay" id="overlay"><div class="card" id="ovCard"></div></div>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status"></div>
+<div id="upd"><span>A new version of Lamp is ready.</span><button class="btn gold sm" id="updBtn">Refresh</button></div>
 
 <script>
 /* ================= DATA ================= */
@@ -429,7 +499,7 @@ const PACKS={
  women:{n:"Women of the Bible",w:["EVE","SARAH","REBEKAH","RACHEL","LEAH","MIRIAM","RUTH","NAOMI","HANNAH","DEBORAH","ESTHER","MARY","MARTHA","ELIZABETH","ANNA","LYDIA","DORCAS","ABIGAIL","PRISCILLA"]},
  places:{n:"Bible Places",w:["EDEN","BABEL","EGYPT","SINAI","JORDAN","JERICHO","CANAAN","ZION","BETHLEHEM","NAZARETH","GALILEE","JERUSALEM","CALVARY","BETHANY","ROME","CORINTH","PATMOS","NINEVEH"]},
 };
-const THEMES={parchment:"Parchment",olive:"Olive Grove",purple:"Royal Purple",galilee:"Sea of Galilee",night:"Starry Night"};
+const THEMES={parchment:"Parchment",olive:"Olive Grove",purple:"Royal Purple",galilee:"Sea of Galilee",night:"Starry Night",dawn:"Desert Dawn",pomegranate:"Pomegranate"};
 const SHOP=[
  {id:"ws2",n:"Word Search · Level 2",d:"10×10 grid, more words, diagonals",c:120},
  {id:"ws3",n:"Word Search · Level 3",d:"12×12 grid, words hidden backwards too",c:300,req:"ws2"},
@@ -437,6 +507,14 @@ const SHOP=[
  {id:"vb3",n:"Verse Builder · Level 3",d:"Full-length verses, no reference hint",c:250,req:"vb2"},
  {id:"bo2",n:"Books in Order · Level 2",d:"Sort 6 books",c:80},
  {id:"bo3",n:"Books in Order · Level 3",d:"Sort 9 books",c:200,req:"bo2"},
+ {id:"tr2",n:"Bible Trivia · Level 2",d:"Harder questions, 8 ⭐ a win",c:100},
+ {id:"tr3",n:"Bible Trivia · Level 3",d:"For real students of the Word, 12 ⭐ a win",c:250,req:"tr2"},
+ {id:"mm2",n:"Memory Match · Level 2",d:"8 pairs",c:90},
+ {id:"mm3",n:"Memory Match · Level 3",d:"10 pairs",c:220,req:"mm2"},
+ {id:"lw2",n:"Keep the Lamp Lit · Level 2",d:"6 drops of oil",c:80},
+ {id:"lw3",n:"Keep the Lamp Lit · Level 3",d:"Only 5 drops of oil",c:200,req:"lw2"},
+ {id:"tl2",n:"Bible Timeline · Level 2",d:"6 events",c:90},
+ {id:"tl3",n:"Bible Timeline · Level 3",d:"8 events",c:220,req:"tl2"},
  {id:"pk-books",n:"Word pack: Books of the Bible",d:"New Word Search words",c:60},
  {id:"pk-prophets",n:"Word pack: Prophets",d:"New Word Search words",c:80},
  {id:"pk-apostles",n:"Word pack: Apostles & Disciples",d:"New Word Search words",c:80},
@@ -446,13 +524,281 @@ const SHOP=[
  {id:"th-purple",n:"Theme: Royal Purple",d:"Regal and rich",c:60},
  {id:"th-galilee",n:"Theme: Sea of Galilee",d:"Cool blues",c:60},
  {id:"th-night",n:"Theme: Starry Night",d:"Dark mode with gold",c:90},
+ {id:"th-dawn",n:"Theme: Desert Dawn",d:"Warm rose and clay",c:60},
+ {id:"th-pomegranate",n:"Theme: Pomegranate",d:"Dark and rich",c:90},
  {id:"shield",n:"Grace Day 🛡️",d:"Protects your streak if you miss a single day",c:150,multi:true},
+];
+
+/* ================= FAITH MESSAGES ================= */
+/* each message: [title, verse (KJV), reference, message, one step for today, prayer] */
+const TOPICS=[
+{id:"faith",n:"Faith",i:"🌱",m:[
+ ["Faith rests on who God is","Now faith is the substance of things hoped for, the evidence of things not seen.","Hebrews 11:1","Faith is not pretending to feel certain. It is leaning your weight on Someone who has already proved trustworthy. A chair holds you because it is strong, not because you sat down confidently. On days when your feelings are weak, God is exactly as strong as He was yesterday.","Write down one time God came through for you. Read it when doubt speaks.","Father, my feelings move but You do not. Teach me to lean on You today."],
+ ["A mustard seed is enough","If ye have faith as a grain of mustard seed, ye shall say unto this mountain, Remove hence to yonder place; and it shall remove.","Matthew 17:20","The disciples thought they needed bigger faith. Jesus pointed to one of the smallest seeds they knew. What matters is not the size of your faith but the size of the God it is planted in. Seeds also grow quietly, underground, long before anyone sees a leaf.","Name your mountain out loud, then ask God about it in one simple sentence.","Lord, my faith is small, but it is in You. Take this seed and make it grow."],
+ ["Bring God your doubts","Lord, I believe; help thou mine unbelief.","Mark 9:24","A desperate father said this to Jesus, and Jesus did not turn him away. He healed his son. Honest doubt that comes to Christ is very different from doubt that walks away from Him. You do not have to tidy up your heart before you pray. Bring both halves of it.","Tell God the one thing you find hardest to believe right now.","Jesus, I do believe. Meet me in the places where I struggle to."]]},
+{id:"prayer",n:"Prayer",i:"🙏",m:[
+ ["The door you can always close","But thou, when thou prayest, enter into thy closet, and when thou hast shut thy door, pray to thy Father which is in secret.","Matthew 6:6","Jesus takes the audience away from prayer. There is nobody to impress and no right vocabulary to find. There is a Father who is already in the room before you arrive. Five honest minutes there will shape you more than an hour of well-chosen words.","Choose one place and one time to pray each day this week. Go there today.","Father, here I am, with no performance. Thank You that You were waiting."],
+ ["Prayer between the prayers","Pray without ceasing.","1 Thessalonians 5:17","This is not a command to stay on your knees all day. It is an invitation to stop leaving God behind when you say amen. A short thank You on the road, a quick help me before a hard conversation, a sorry when you snap at someone. The whole day can become one long conversation.","Tie a one-line prayer to something you do often, like opening a door or washing your hands.","Lord, walk with me through the ordinary hours. Keep me talking to You."],
+ ["When you have no words","The Spirit itself maketh intercession for us with groanings which cannot be uttered.","Romans 8:26","Some days prayer is only a sigh. Paul says that even then you are not praying alone. The Holy Spirit takes what you cannot put into words and carries it to the Father perfectly. Silence before God still counts as prayer.","Sit quietly with God for two minutes. Do not fill the silence.","Holy Spirit, pray for me where my words run out."]]},
+{id:"anxiety",n:"Fear and worry",i:"🕊️",m:[
+ ["Trade the worry for a request","Be careful for nothing; but in every thing by prayer and supplication with thanksgiving let your requests be made known unto God.","Philippians 4:6","“Careful” here means full of care: anxious. Paul does not just say stop worrying. He gives worry somewhere to go. Every anxious thought can be turned into a request, and thanksgiving reminds you who you are asking. He wrote this from prison, so he had tested it.","List today's worries. Rewrite each one as a prayer beginning “Lord, please…”","Lord, I hand You what I have been turning over in my mind. Guard my heart with Your peace."],
+ ["He wants the weight","Casting all your care upon him; for he careth for you.","1 Peter 5:7","Casting is a deliberate throw, not a polite mention. Peter gives the reason too: God cares for you personally. You are not bothering Him. And if you find you have picked the burden up again an hour later, you are allowed to throw it again.","Hold out your open hands and name what you are giving to God.","Father, this is too heavy for me and it is not too heavy for You. Take it."],
+ ["Afraid and trusting","What time I am afraid, I will trust in thee.","Psalm 56:3","David does not say he is never afraid. He says what he does when he is. Fear and trust can sit in the same heart in the same minute, and trust can still make the decision. Courage often looks like obeying God while your hands shake.","Say this verse aloud three times when fear comes today.","Lord, I am afraid of this. I choose to trust You in it."]]},
+{id:"grace",n:"Grace",i:"🎁",m:[
+ ["A gift is not a wage","For by grace are ye saved through faith; and that not of yourselves: it is the gift of God.","Ephesians 2:8","You can earn a wage. You can only receive a gift. If your standing with God depended on how well this week went, you would never rest. Christ finished the work, so you read, pray and serve because you are loved, not in order to become loved.","Thank Jesus for the cross before you ask Him for anything today.","Jesus, I stop trying to pay for what You gave me. Thank You."],
+ ["Enough for this weakness","My grace is sufficient for thee: for my strength is made perfect in weakness.","2 Corinthians 12:9","Paul asked three times for his thorn to be taken away. God gave him something else: enough grace to live with it. The place you are most embarrassed about may be the very place where God's strength is easiest to see, because no one will think it came from you.","Admit one weakness to God and ask for grace for today only.","Lord, be strong where I am not. Your grace is enough for today."],
+ ["Loved at your worst","But God commendeth his love toward us, in that, while we were yet sinners, Christ died for us.","Romans 5:8","God did not wait for you to improve. He saw the worst of you clearly and still sent His Son. So nothing you uncover about yourself now can surprise Him into loving you less. He knew all of it when He chose the cross.","When you criticize yourself today, answer with this verse.","Father, You loved me first and You loved me at my worst. Let that sink in."]]},
+{id:"forgiven",n:"Guilt and forgiveness",i:"💧",m:[
+ ["Say it and be clean","If we confess our sins, he is faithful and just to forgive us our sins, and to cleanse us from all unrighteousness.","1 John 1:9","To confess is to agree with God about it, without excuses and without hiding. Notice the promise rests on His character: He is faithful and just. The debt has been paid already, so forgiveness is certain and not something you have to talk Him into.","Name one sin plainly to God. Then thank Him that it is forgiven.","Lord, I agree with You about this. Wash me, and turn my feet the other way."],
+ ["As far as the east","As far as the east is from the west, so far hath he removed our transgressions from us.","Psalm 103:12","Travel north and one day you will be going south. Travel east and you never start going west. That is the distance God chose. When He forgives, He does not store your past up for a later argument. You may remember it, but He is not holding it against you.","Write the old guilt on paper, write this verse across it, and tear it up.","Father, help me stop carrying what You have already taken away."],
+ ["No condemnation","There is therefore now no condemnation to them which are in Christ Jesus, who walk not after the flesh, but after the Spirit.","Romans 8:1","Learn to tell two voices apart. Condemnation says you are hopeless and should stay away from God. Conviction names a specific wrong and calls you closer to Him. One pushes you out of the light. The other walks you home. Only the second is the Spirit's voice.","When you feel guilty, ask: is this voice pushing me away from God or drawing me to Him?","Jesus, thank You that the verdict is already in. Lead me by Your Spirit."]]},
+{id:"forgiving",n:"Forgiving others",i:"🤝",m:[
+ ["Forgive from a full cup","And be ye kind one to another, tenderhearted, forgiving one another, even as God for Christ's sake hath forgiven you.","Ephesians 4:32","You are not asked to produce forgiveness out of nothing. You are asked to pass on what you have received. Forgiving does not mean it did not hurt, and it does not mean staying where you are unsafe. It means handing the debt to God and refusing to collect it yourself.","Pray one sentence of good for a person who hurt you.","Lord, You forgave me much. Help me release this person into Your hands."],
+ ["Seventy times seven","I say not unto thee, Until seven times: but, Until seventy times seven.","Matthew 18:22","Peter thought seven was generous. Jesus gave a number no one would keep count of. Sometimes that means many offences. Sometimes it means forgiving the same one again each time the memory returns. If you had to forgive it again this morning, you have not failed. That is how it works.","When the memory comes back today, say: “I have given this to God.”","Father, I choose forgiveness again. Heal what still hurts."],
+ ["Leave the judging to Him","Avenge not yourselves, but rather give place unto wrath: for it is written, Vengeance is mine; I will repay, saith the Lord.","Romans 12:19","God takes what happened to you seriously. That is why you can put revenge down. He sees all of it, He judges fairly, and He does not forget. Letting go is not letting them win. It frees your hands for something better than a grudge.","Drop one plan, message or conversation meant to get even.","Righteous Judge, I trust You with this. Keep bitterness from growing in me."]]},
+{id:"waiting",n:"Waiting on God",i:"⏳",m:[
+ ["Strength is renewed in the waiting","But they that wait upon the LORD shall renew their strength; they shall mount up with wings as eagles; they shall run, and not be weary; and they shall walk, and not faint.","Isaiah 40:31","The verse ends with walking, not flying. Some seasons soar and some run, but most are simply the next step without giving up. Waiting on God is not sitting idle. It is staying close to Him while the answer is still on its way.","Do the next small faithful thing in front of you.","Lord, I cannot run today. Give me strength to walk."],
+ ["Be of good courage","Wait on the LORD: be of good courage, and he shall strengthen thine heart: wait, I say, on the LORD.","Psalm 27:14","David says wait twice, as if he knew we would need telling again. Waiting takes courage because it means trusting when nothing seems to move. Joseph waited in a prison and Hannah waited in tears. In neither case had God forgotten the address.","Tell God what you are waiting for, and tell Him you will still follow Him today.","Father, strengthen my heart while I wait. I believe You have not forgotten me."],
+ ["Beautiful in His time","He hath made every thing beautiful in his time.","Ecclesiastes 3:11","You see one page and He holds the whole book. Fruit picked early is bitter, though nothing is wrong with the tree. God's not yet is often a kindness you will only understand from further down the road.","Thank God for one past no or not yet that makes sense to you now.","Lord, I trust Your timing more than my calendar."]]},
+{id:"temptation",n:"Temptation",i:"🛡️",m:[
+ ["Look for the exit","God is faithful, who will not suffer you to be tempted above that ye are able; but will with the temptation also make a way to escape, that ye may be able to bear it.","1 Corinthians 10:13","Temptation tells you two lies: that you are the only one, and that you have no choice. This verse answers both. There is a way out every time, and it is usually nearest at the beginning. Joseph's way out was simply to run.","Decide now what you will do the moment your usual temptation shows up.","Lord, open my eyes to the way out, and give me the will to take it."],
+ ["Submit first, then resist","Submit yourselves therefore to God. Resist the devil, and he will flee from you.","James 4:7","The order matters. Resisting in your own strength wears you out. Coming under God's authority first means you do not stand alone. Jesus answered every temptation in the wilderness with Scripture. The verses you are learning are more than points in an app. They are your defence.","Learn one verse that speaks directly to your struggle.","Father, I place myself under Your care. Help me stand."],
+ ["He knows how it feels","For we have not an high priest which cannot be touched with the feeling of our infirmities; but was in all points tempted like as we are, yet without sin.","Hebrews 4:15","Jesus is not disgusted by your struggle. He has felt the full pull of temptation, and He never gave in, so He knows its strength better than anyone. The next verse tells you to come boldly. Do not wait until you have won before you talk to Him.","Pray in the middle of the temptation, not only afterwards.","Jesus, You understand. Help me right now."]]},
+{id:"identity",n:"Who you are in Christ",i:"👑",m:[
+ ["A new creature","Therefore if any man be in Christ, he is a new creature: old things are passed away; behold, all things are become new.","2 Corinthians 5:17","God did not repair the old you. He made you new. Growing into it takes time, as a child grows into a family name that was theirs from birth. When the old labels come back, you can say truthfully that they belong to someone who has passed away.","Write one old label and cross it out. Write “new in Christ” beside it.","Lord, teach me to live like the person You have already made me."],
+ ["Called His child","Behold, what manner of love the Father hath bestowed upon us, that we should be called the sons of God.","1 John 3:1","John sounds amazed, and he had known Jesus for decades. You are more than a servant hoping to keep a position. You are a child with a place at the table. Children make mistakes in their father's house without losing their father.","Begin every prayer today with the word Father, slowly.","Father, let me never get used to being Your child."],
+ ["Fearfully and wonderfully made","I will praise thee; for I am fearfully and wonderfully made.","Psalm 139:14","David praises God for His workmanship, and the work he means is himself. Thanking God for how He made you is not pride. It gives credit to the Artist. Comparison steals that praise by asking why He did not make you someone else.","Thank God for one thing about you that you usually complain about.","Creator, I praise You for Your work, including me."]]},
+{id:"guidance",n:"Guidance and purpose",i:"🧭",m:[
+ ["He guides with His eye","I will instruct thee and teach thee in the way which thou shalt go: I will guide thee with mine eye.","Psalm 32:8","To be guided by someone's eye, you must be near enough to see their face. God rarely hands over the full map. He offers something better, which is Himself. The closer you stay, the smaller the signal you need.","Before a decision today, pause and ask, “Lord, what pleases You here?”","Lord, keep me close enough to notice where You are looking."],
+ ["Ask for wisdom","If any of you lack wisdom, let him ask of God, that giveth to all men liberally, and upbraideth not; and it shall be given him.","James 1:5","Upbraideth not means He will not scold you for asking. God does not sigh at your questions. He gives generously through His Word, through His Spirit and often through wise believers around you. The only wrong move is deciding alone.","Bring one decision to God and to one mature believer this week.","Father, I do not know what to do. Please give me Your wisdom."],
+ ["Made on purpose","For we are his workmanship, created in Christ Jesus unto good works, which God hath before ordained that we should walk in them.","Ephesians 2:10","The good works are already prepared, so you do not have to invent a purpose. You walk into it. It is often hidden in ordinary places: the student who needs patience, the neighbour who needs a visit, the task done well when nobody is watching.","Ask God to show you one person to serve today, then watch for them.","Lord, lead me into what You prepared for me today."]]},
+{id:"spirit",n:"The Holy Spirit",i:"🔥",m:[
+ ["Your Teacher is present","But the Comforter, which is the Holy Ghost, whom the Father will send in my name, he shall teach you all things.","John 14:26","You never open your Bible alone. The One who inspired it lives in every believer and loves to explain it. When a passage seems closed, stop and ask Him. Understanding may come at once, or days later as you wash the dishes.","Pray “Holy Spirit, teach me” before you read today's chapters.","Holy Spirit, open this Word to me and open me to this Word."],
+ ["Keep in step","Walk in the Spirit, and ye shall not fulfil the lust of the flesh.","Galatians 5:16","Paul does not say beat the flesh and then you may walk with the Spirit. He says walk with the Spirit, and the flesh loses its grip. Walking is step by step, at someone else's pace. Yesterday's steps do not count for today, and yesterday's stumble does not cancel it.","Give the Spirit the first minute of your morning and the last of your night.","Spirit of God, set my pace today. I will follow."],
+ ["Fruit takes time","But the fruit of the Spirit is love, joy, peace, longsuffering, gentleness, goodness, faith, meekness, temperance.","Galatians 5:22–23","No branch grunts and strains to make a mango. It stays joined to the tree. If you want more patience or self-control, do not only try harder. Stay closer. Then look back over a year instead of a day, and you may see fruit you never noticed growing.","Pick one fruit from the list and ask for it in a real situation today.","Lord, grow in me what I cannot manufacture."]]},
+{id:"gratitude",n:"Gratitude",i:"🌻",m:[
+ ["In everything, not for everything","In every thing give thanks: for this is the will of God in Christ Jesus concerning you.","1 Thessalonians 5:18","Paul does not ask you to call bad things good. He asks you to find God present in the middle of them. Gratitude does not deny the hard thing. It refuses to let the hard thing be the only thing you can see.","Before you sleep, thank God for three things that happened today.","Father, thank You for being here, in this day as it really is."],
+ ["Do not forget","Bless the LORD, O my soul, and forget not all his benefits.","Psalm 103:2","David is speaking to himself. Our souls forget easily, so he makes a list: forgiveness, healing, rescue, kindness. We remember one insult for years and forget a hundred mercies by evening. Remembering is a habit, and habits can be built.","Read Psalm 103 and count the benefits David names.","Soul, bless the Lord. Lord, help me remember."],
+ ["The one who turned back","And one of them, when he saw that he was healed, turned back, and with a loud voice glorified God.","Luke 17:15","Ten men were healed and one came back. The other nine were not wicked. They were busy enjoying the gift. The one who returned received more than clean skin. He got to fall at the feet of the Giver.","Think of a prayer God has answered and go back just to say thank You.","Jesus, I came back only to thank You."]]},
+{id:"hope",n:"Hope in hard times",i:"🌅",m:[
+ ["Near to the broken","The LORD is nigh unto them that are of a broken heart; and saveth such as be of a contrite spirit.","Psalm 34:18","Pain can make God feel far away. This verse says the opposite is true: He draws near to broken hearts. You do not have to feel Him for Him to be there. And you do not have to carry it alone, because He often comes to us through people.","Tell one trusted person how you are really doing.","Lord, I am hurting. Thank You for being near, even when I cannot feel it."],
+ ["Be of good cheer","In the world ye shall have tribulation: but be of good cheer; I have overcome the world.","John 16:33","Jesus never promised an easy road. He said this on the night before the cross, knowing what was coming. Your trouble is real, and it is not the end of the story. The One who holds you has already passed through the worst and walked out of the tomb.","Finish this sentence: “This is hard, but Jesus…”","Jesus, You have overcome. Hold me until I see it."],
+ ["Woven together","And we know that all things work together for good to them that love God, to them who are the called according to his purpose.","Romans 8:28","This does not say that all things are good. It says God works in all of them. The back of a weaving is knots and loose threads, and we mostly see the back. The next verse explains the good He has in mind: making you more like His Son.","Ask, “Lord, what are You growing in me through this?”","Father, I do not see the pattern. I trust the Weaver."]]},
+{id:"love",n:"Loving people",i:"❤️",m:[
+ ["The mark of a disciple","By this shall all men know that ye are my disciples, if ye have love one to another.","John 13:35","Jesus could have chosen knowledge, gifts or crowds as the sign. He chose love, just after washing feet, including the feet of Judas. People may forget your best argument for faith. They will remember how you treated them.","Do one kind thing today that nobody will thank you for.","Jesus, let people recognize You in the way I treat them."],
+ ["Love is patient first","Charity suffereth long, and is kind; charity envieth not; charity vaunteth not itself, is not puffed up.","1 Corinthians 13:4","Read this verse with your own name in place of charity and you will find what to pray about. Read it again with the name Jesus and you will find your hope. He is all of this toward you, and He is willing to be all of this through you.","Choose the person who tests your patience. Be kind to them first today.","Lord, love this person through me, because I am running low."],
+ ["He loved first","We love him, because he first loved us.","1 John 4:19","Love for God is an answer, not an opening line. If your heart feels cold, do not scold it. Take it back to the fire. Look again at what Jesus did, slowly, until the warmth returns. Loved people are the ones who love well.","Read John 19 or Luke 23 and let it speak before you do anything else.","Jesus, warm my heart again with Your love for me."]]},
+{id:"obedience",n:"Obedience",i:"👣",m:[
+ ["Love that moves its feet","If ye love me, keep my commandments.","John 14:15","Jesus does not say obey Me so that I will love you. He says love Me, and obedience will follow. When obeying feels heavy, the first question is not how disciplined you are. It is how long since you enjoyed being with Him.","Obey the last clear thing God showed you, even if it is small.","Lord, I love You. Let my feet say so today."],
+ ["More than words","And why call ye me, Lord, Lord, and do not the things which I say?","Luke 6:46","This is a searching question, and Jesus asks it because He wants your house to stand. Right after it He tells of two builders. Both heard His words and both met the storm. The only difference was that one of them did what he heard.","From today's reading, choose one thing to do, not just to know.","Lord, close the gap between what I hear and what I do."],
+ ["Better than sacrifice","Behold, to obey is better than sacrifice, and to hearken than the fat of rams.","1 Samuel 15:22","Saul kept back what God told him to give up and then offered some of it as worship. We do this too, offering God extra service in one area while avoiding Him in another. He is after your heart more than your activity.","Ask God if there is anything you have been avoiding. Listen quietly.","Father, I do not want to bargain with You. Have the thing I was keeping."]]},
+{id:"contentment",n:"Money and contentment",i:"🌾",m:[
+ ["Contentment is learned","I have learned, in whatsoever state I am, therewith to be content.","Philippians 4:11","Paul says he learned it, so it did not come naturally even to him. He had been full and he had been hungry, and he found that Christ was enough in both. Contentment is not having no goals. It is refusing to postpone joy until you reach them.","Catch yourself saying “if only I had…” and thank God for something you do have.","Lord, teach me the secret Paul learned. You are enough."],
+ ["Follow the treasure","For where your treasure is, there will your heart be also.","Matthew 6:21","We often think the heart leads and the money follows. Jesus says it also works the other way: what you invest in, you begin to love. Giving loosens the grip that things have on us. It puts your heart where you want it to be.","Give something today, even something small, with joy.","Father, hold my heart. Keep things from holding it."],
+ ["Your need is known","But my God shall supply all your need according to his riches in glory by Christ Jesus.","Philippians 4:19","Paul wrote this to people who had given generously out of very little. The promise is for need, which is not always the same as want, and the measure is God's riches, not your income. Work faithfully, plan wisely, and sleep. Your Father knows what you need.","Name a real need to God and leave the how to Him.","Provider, You know what is lacking. I trust You with it."]]},
+{id:"humility",n:"Humility",i:"🪴",m:[
+ ["The way up is down","Humble yourselves in the sight of the Lord, and he shall lift you up.","James 4:10","If you lift yourself, you must keep holding yourself up. If God lifts you, He does the holding. Humility is not thinking you are worthless. It is seeing yourself truly before a great God, and finding that to be a relief.","Let someone else have the credit or the last word today.","Lord, I bow. You lift, in Your time and in Your way."],
+ ["Look to others","In lowliness of mind let each esteem other better than themselves.","Philippians 2:3","Paul goes straight on to describe Jesus, who was equal with God and took the form of a servant. No one ever had more right to be served, and He picked up a towel. Humility thinks of itself less often, because it is busy noticing other people.","In one conversation today, ask two questions before you talk about yourself.","Jesus, give me Your mind and Your towel."],
+ ["Three simple things","What doth the LORD require of thee, but to do justly, and to love mercy, and to walk humbly with thy God?","Micah 6:8","When faith feels complicated, come back here. Do what is right. Love showing mercy. Walk with God and not ahead of Him. You could spend a lifetime on these three and never wear them out.","Pick one of the three and look for a chance to live it before evening.","Lord, make me just, make me merciful, and keep me walking with You."]]},
+{id:"lonely",n:"Loneliness",i:"🏡",m:[
+ ["Never means never","I will never leave thee, nor forsake thee.","Hebrews 13:5","People move, change and pass away. Even good friends cannot be everywhere. This promise has no small print. In the empty room, on the long journey, in the crowd where no one really knows you, He is with you, and He knows you fully.","Say aloud: “Lord, You are here.” Then tell Him about your day.","Father, thank You that I am never truly alone."],
+ ["We need each other","Not forsaking the assembling of ourselves together, as the manner of some is; but exhorting one another.","Hebrews 10:25","A coal taken out of the fire goes cold, however brightly it was burning. God's presence is enough, and in His kindness He also gives us one another. The person beside you in church may be just as lonely and hoping that someone will speak first.","Message or visit one believer today and ask how you can pray for them.","Lord, lead me to Your people, and make me a friend to someone."],
+ ["There is nowhere He is not","Whither shall I go from thy spirit? or whither shall I flee from thy presence?","Psalm 139:7","David lists the heights, the depths, the far side of the sea and the darkest night, and he finds God in each one. No place, mood or mistake can put you out of His reach. You may feel lost. You are not lost to Him.","Take a short walk and talk with God as you go.","Lord, You are already in every place I will go today."]]},
+{id:"rest",n:"Rest for the weary",i:"🌙",m:[
+ ["A yoke that fits","Take my yoke upon you, and learn of me; for I am meek and lowly in heart: and ye shall find rest unto your souls.","Matthew 11:29","A yoke joins two. Jesus does not offer an empty life. He offers to share the load and set the pace. Much of our tiredness comes from pulling things He never asked us to pull, or from pulling the right things alone.","Put down one thing today that God has not asked you to carry.","Jesus, I take Your yoke and lay down mine. Teach me Your pace."],
+ ["Come apart and rest","Come ye yourselves apart into a desert place, and rest a while.","Mark 6:31","The disciples had been so busy that they had no time to eat. There was more to do, and Jesus still told them to stop. Rest is not a reward for finishing everything. It is a way of saying that God runs the world and you do not.","Block out thirty minutes of real rest today, without a screen.","Lord, I stop now. Thank You that You never sleep."],
+ ["His presence is the rest","My presence shall go with thee, and I will give thee rest.","Exodus 33:14","Moses had a hard road ahead and difficult people to lead. God did not make the road shorter. He promised to be on it. The deepest rest is not the absence of work. It is the presence of God while you do it.","Before your next task, stop for ten seconds and say, “Go with me, Lord.”","Father, if You go with me, I can go."]]},
+{id:"faithful",n:"Staying faithful",i:"🪔",m:[
+ ["Back to first love","Nevertheless I have somewhat against thee, because thou hast left thy first love.","Revelation 2:4","This church worked hard and believed the right things, yet the warmth had gone. Jesus tells them to remember, repent and do the first works. Think back to when following Him was fresh. What did you do then that you have quietly stopped doing?","Do one of those first things again today.","Jesus, I do not want to keep the habit and lose You. Bring me back."],
+ ["When your soul feels dry","As the hart panteth after the water brooks, so panteth my soul after thee, O God.","Psalm 42:1","Thirst is not a sign that you have lost God. It is a sign that you were made for Him. The psalm writer felt far away and downcast, and he kept singing anyway. Dry seasons come to those who love God deeply. Keep coming to the water.","Read one psalm slowly, aloud, even if you feel nothing.","God, I am thirsty for You. That is all I have to bring, so I bring it."],
+ ["Daily is the secret","If any man will come after me, let him deny himself, and take up his cross daily, and follow me.","Luke 9:23","The important word may be daily. Great faith is mostly small choices repeated: open the Book, say the prayer, tell the truth, love the person. If you missed yesterday, today is still a new day with the same Jesus going ahead of you.","Do today's part only. Leave tomorrow for tomorrow.","Lord, just for today, I follow You."]]}
+];
+const FEEL=[["Anxious","anxiety"],["Tired","rest"],["Guilty","forgiven"],["Hurt by someone","forgiving"],["Lonely","lonely"],["Tempted","temptation"],["Grieving","hope"],["Unsure what to do","guidance"],["Tired of waiting","waiting"],["Far from God","faithful"],["Not good enough","identity"],["Thankful","gratitude"]];
+/* ================= GAME CONTENT ================= */
+/* trivia: [level, question, right answer, wrong, wrong, wrong, where to read it] */
+const TRIVIA=[
+[1,"Who built the ark?","Noah","Moses","Abraham","Jonah","Genesis 6"],
+[1,"What did God create on the first day?","Light","The sun and moon","Animals","People","Genesis 1:3–5"],
+[1,"How many days and nights did it rain in the flood?","40","7","12","100","Genesis 7:12"],
+[1,"Who was swallowed by a great fish?","Jonah","Peter","Paul","Elijah","Jonah 1:17"],
+[1,"What did David use to defeat Goliath?","A sling and a stone","A sword","A spear","A bow","1 Samuel 17:50"],
+[1,"Where was Jesus born?","Bethlehem","Nazareth","Jerusalem","Capernaum","Matthew 2:1"],
+[1,"Who baptized Jesus?","John the Baptist","Peter","Andrew","Philip","Matthew 3:13"],
+[1,"How many disciples did Jesus choose as apostles?","12","7","10","70","Luke 6:13"],
+[1,"Which disciple betrayed Jesus?","Judas Iscariot","Peter","Thomas","Matthew","Matthew 26:14–16"],
+[1,"What was the first miracle of Jesus in John's Gospel?","Water into wine","Feeding 5,000","Walking on water","Raising Lazarus","John 2:11"],
+[1,"Who led Israel out of Egypt?","Moses","Joshua","David","Joseph","Exodus 12"],
+[1,"What sea did God part for Israel?","The Red Sea","The Dead Sea","The Sea of Galilee","The Great Sea","Exodus 14"],
+[1,"Who was thrown into the lions' den?","Daniel","Shadrach","Jeremiah","Ezekiel","Daniel 6"],
+[1,"What is the first book of the Bible?","Genesis","Exodus","Matthew","Psalms","Genesis 1:1"],
+[1,"What is the last book of the Bible?","Revelation","Jude","Malachi","Acts","Revelation 22"],
+[1,"What did Joseph's father give him?","A coat of many colours","A gold ring","A flock of sheep","A sword","Genesis 37:3"],
+[1,"How many loaves fed the five thousand?","5","2","7","12","Matthew 14:17"],
+[1,"Who denied Jesus three times?","Peter","John","James","Judas","Luke 22:61"],
+[1,"On which day did Jesus rise from the dead?","The third day","The second day","The seventh day","The next day","1 Corinthians 15:4"],
+[1,"What did God write on tablets of stone?","The Ten Commandments","The Psalms","The Lord's Prayer","The Beatitudes","Exodus 31:18"],
+[1,"Who was the mother of Jesus?","Mary","Martha","Elizabeth","Anna","Luke 1:30–31"],
+[1,"Which city's walls fell after Israel marched around it?","Jericho","Ai","Babylon","Nineveh","Joshua 6"],
+[1,"Who climbed a sycomore tree to see Jesus?","Zacchaeus","Bartimaeus","Nicodemus","Matthew","Luke 19:4"],
+[1,"What job did Peter and Andrew have?","Fishermen","Tax collectors","Carpenters","Shepherds","Matthew 4:18"],
+[2,"Who was Abraham's wife?","Sarah","Rebekah","Rachel","Leah","Genesis 17:15"],
+[2,"Which judge had 300 men with trumpets and pitchers?","Gideon","Samson","Barak","Jephthah","Judges 7"],
+[2,"Who became the first king of Israel?","Saul","David","Solomon","Samuel","1 Samuel 10"],
+[2,"Which prophet anointed David?","Samuel","Nathan","Elijah","Isaiah","1 Samuel 16:13"],
+[2,"What did Solomon ask God for?","An understanding heart","Long life","Riches","Victory","1 Kings 3:9"],
+[2,"Who was taken to heaven in a whirlwind?","Elijah","Elisha","Enoch","Moses","2 Kings 2:11"],
+[2,"Which prophet did Elijah pass his mantle to?","Elisha","Isaiah","Amos","Micah","2 Kings 2:13"],
+[2,"Who was Ruth's mother-in-law?","Naomi","Orpah","Hannah","Leah","Ruth 1"],
+[2,"Which queen saved her people from Haman?","Esther","Vashti","Jezebel","The queen of Sheba","Esther 7"],
+[2,"Who rebuilt the walls of Jerusalem?","Nehemiah","Ezra","Zerubbabel","Haggai","Nehemiah 6:15"],
+[2,"Whom did Jesus raise after four days in the tomb?","Lazarus","Jairus' daughter","Tabitha","Eutychus","John 11"],
+[2,"Who came to Jesus by night?","Nicodemus","Joseph of Arimathaea","Zacchaeus","Simon the leper","John 3:1–2"],
+[2,"Which disciple said he would not believe without seeing the nail prints?","Thomas","Philip","Peter","Nathanael","John 20:25"],
+[2,"Who was the first martyr of the church?","Stephen","James","Peter","Philip","Acts 7"],
+[2,"What was Paul's trade?","Tentmaker","Fisherman","Carpenter","Potter","Acts 18:3"],
+[2,"On which road did Saul meet the risen Jesus?","The road to Damascus","The road to Emmaus","The road to Jericho","The road to Gaza","Acts 9:3"],
+[2,"Which Psalm begins “The LORD is my shepherd”?","Psalm 23","Psalm 1","Psalm 91","Psalm 121","Psalm 23:1"],
+[2,"Which is the longest chapter in the Bible?","Psalm 119","Psalm 117","Isaiah 53","Genesis 1","Psalm 119"],
+[2,"What did the prodigal son's father do when he saw him?","Ran and embraced him","Sent him away","Made him a servant","Waited at the table","Luke 15:20"],
+[2,"Who carried the cross for Jesus?","Simon of Cyrene","Joseph of Arimathaea","Simon Peter","Barabbas","Mark 15:21"],
+[2,"Who was released instead of Jesus?","Barabbas","Barnabas","Bartimaeus","Bar-jesus","Matthew 27:26"],
+[2,"How many books are in the New Testament?","27","39","24","66","The New Testament"],
+[2,"Which two men sang hymns in prison at midnight?","Paul and Silas","Peter and John","Paul and Barnabas","James and John","Acts 16:25"],
+[2,"What did God provide for Israel to eat each morning in the wilderness?","Manna","Figs","Fish","Barley loaves","Exodus 16"],
+[3,"Who was the father of John the Baptist?","Zacharias","Simeon","Joseph","Eli","Luke 1:13"],
+[3,"Which prophet married Gomer?","Hosea","Amos","Joel","Micah","Hosea 1:3"],
+[3,"Who was the left-handed judge?","Ehud","Othniel","Shamgar","Tola","Judges 3:15"],
+[3,"Which prophet saw a valley of dry bones?","Ezekiel","Jeremiah","Daniel","Zechariah","Ezekiel 37"],
+[3,"Which king had fifteen years added to his life?","Hezekiah","Josiah","Asa","Uzziah","2 Kings 20:6"],
+[3,"In whose reign was the book of the law found in the temple?","Josiah","Hezekiah","Manasseh","Solomon","2 Kings 22"],
+[3,"Who lived 969 years?","Methuselah","Noah","Adam","Enoch","Genesis 5:27"],
+[3,"What was the name of Moses' father-in-law, the priest of Midian?","Jethro","Laban","Balak","Aaron","Exodus 3:1"],
+[3,"Who replaced Judas among the twelve?","Matthias","Barsabas","Silas","Barnabas","Acts 1:26"],
+[3,"Which woman of Thyatira sold purple?","Lydia","Phebe","Priscilla","Dorcas","Acts 16:14"],
+[3,"Who fell asleep and dropped from a window while Paul preached?","Eutychus","Epaphras","Tychicus","Trophimus","Acts 20:9"],
+[3,"Where was John when he received the Revelation?","Patmos","Ephesus","Rome","Cyprus","Revelation 1:9"],
+[3,"Who sold his birthright for a meal?","Esau","Reuben","Ishmael","Cain","Genesis 25:33"],
+[3,"Which prophet's donkey spoke to him?","Balaam","Balak","Jonah","Hosea","Numbers 22:28"],
+[3,"Who hid the spies in Jericho?","Rahab","Deborah","Jael","Achsah","Joshua 2"],
+[3,"Which runaway servant is Philemon's letter about?","Onesimus","Onesiphorus","Epaphroditus","Archippus","Philemon 10"],
+[3,"On which mountain did Elijah face the prophets of Baal?","Carmel","Horeb","Nebo","Tabor","1 Kings 18:19"],
+[3,"From which mountain did Moses see the promised land?","Nebo","Sinai","Hermon","Gilboa","Deuteronomy 34:1"],
+[3,"What was Daniel's Babylonian name?","Belteshazzar","Belshazzar","Meshach","Nebuzaradan","Daniel 1:7"],
+[3,"How many churches are addressed in Revelation 2 and 3?","7","5","12","10","Revelation 1:11"],
+[3,"Who was the blind beggar healed near Jericho?","Bartimaeus","Malchus","Aeneas","Lazarus","Mark 10:46"],
+[3,"Which king saw the handwriting on the wall?","Belshazzar","Nebuchadnezzar","Darius","Cyrus","Daniel 5"]
+];
+/* who am I: [name, four clues from hard to easy, where to read it] */
+const WHO=[
+["Joseph",["I was sold for twenty pieces of silver.","I was put in prison for something I did not do.","I explained dreams about cows and corn.","My father gave me a coat of many colours."],"Genesis 37–41"],
+["Moses",["I was slow of speech.","I kept sheep in Midian for my father-in-law.","God spoke to me from a burning bush.","I led Israel through the Red Sea."],"Exodus 2–14"],
+["Ruth",["I came from Moab.","I gleaned barley in a field in Bethlehem.","I said, “Whither thou goest, I will go.”","I married Boaz."],"Ruth 1–4"],
+["Esther",["I was raised by my cousin.","I asked my people to fast for three days.","I became queen of Persia.","I spoke up against Haman to save the Jews."],"Esther 2–7"],
+["Gideon",["I threshed wheat by the winepress to hide it.","I asked God for a sign with a fleece.","God reduced my army on purpose.","I won with 300 men, trumpets and pitchers."],"Judges 6–7"],
+["Samson",["I once told a riddle about honey and a lion.","I was a Nazarite from birth.","Delilah tricked me.","My strength left when my hair was cut."],"Judges 13–16"],
+["Hannah",["A priest thought I was drunk while I prayed.","I wept because I had no child.","I promised my son to the LORD.","I was the mother of Samuel."],"1 Samuel 1"],
+["Samuel",["My mother brought me a little coat each year.","I heard my name called in the night.","I answered, “Speak; for thy servant heareth.”","I anointed Saul and David."],"1 Samuel 2–16"],
+["David",["I played the harp for a troubled king.","I was the youngest of Jesse's sons.","I wrote many of the Psalms.","I defeated Goliath."],"1 Samuel 16–17"],
+["Solomon",["I spoke three thousand proverbs.","A queen travelled far to test me with questions.","I asked God for wisdom.","I built the first temple in Jerusalem."],"1 Kings 3–10"],
+["Elijah",["Ravens brought me food.","I sat under a juniper tree and wanted to give up.","I called down fire on Mount Carmel.","I went up to heaven in a whirlwind."],"1 Kings 17–19"],
+["Elisha",["I was ploughing with oxen when I was called.","I asked for a double portion of the spirit.","I told Naaman to wash in the Jordan.","I took up Elijah's mantle."],"2 Kings 2–5"],
+["Daniel",["I chose vegetables and water over the king's food.","I prayed three times a day with my windows open.","I explained the king's dream in Babylon.","I spent a night in a den of lions."],"Daniel 1–6"],
+["Jonah",["I paid for a ship to Tarshish.","I was angry about a gourd that withered.","God sent me to Nineveh.","I spent three days inside a great fish."],"Jonah 1–4"],
+["Nehemiah",["I was cupbearer to a Persian king.","I inspected ruins at night.","I said, “The joy of the LORD is your strength.”","I led the rebuilding of Jerusalem's walls."],"Nehemiah 1–8"],
+["Job",["I lived in the land of Uz.","Three friends came and sat with me in silence.","I said, “The LORD gave, and the LORD hath taken away.”","I lost almost everything and still did not curse God."],"Job 1–2"],
+["Rahab",["My house was built on the town wall.","I hid men under stalks of flax.","I hung a scarlet thread in my window.","My family was spared when Jericho fell."],"Joshua 2–6"],
+["Deborah",["I sat under a palm tree to judge Israel.","I was a prophetess.","I went to battle with Barak.","I am the woman judge in the book of Judges."],"Judges 4–5"],
+["Joshua",["I was one of twelve spies.","I commanded the sun to stand still.","I took over leadership after Moses.","I led Israel around the walls of Jericho."],"Joshua 1–10"],
+["Abraham",["I left Ur without knowing where I was going.","God told me to count the stars.","I was willing to offer my son Isaac.","I am called the father of many nations."],"Genesis 12–22"],
+["John the Baptist",["I leaped in my mother's womb.","I ate locusts and wild honey.","I said, “Behold the Lamb of God.”","I baptized Jesus in the Jordan."],"Luke 1; John 1"],
+["Peter",["My brother brought me to Jesus.","I walked on water, for a moment.","I cut off a servant's ear in the garden.","I denied Jesus before the cock crew."],"Matthew 14; John 18"],
+["Thomas",["I was also called Didymus.","I was missing the first time Jesus appeared to the disciples.","I said, “My Lord and my God.”","I am remembered for doubting."],"John 20"],
+["Matthew",["I was also called Levi.","I held a great feast in my house for Jesus.","I collected taxes.","I left my desk to follow Jesus, and a Gospel bears my name."],"Matthew 9; Luke 5"],
+["Zacchaeus",["I was rich and lived in Jericho.","I promised to pay back four times what I had taken.","I was short.","I climbed a sycomore tree to see Jesus."],"Luke 19"],
+["Martha",["I lived in Bethany.","I told Jesus I believed He is the Christ.","I was busy serving while my sister sat and listened.","Lazarus was my brother."],"Luke 10; John 11"],
+["Mary Magdalene",["Jesus set me free from seven devils.","I stood near the cross.","I thought the risen Lord was the gardener.","I was first to tell the disciples I had seen Him."],"John 20"],
+["Stephen",["I was chosen to help serve tables.","My face looked like the face of an angel.","I saw heaven opened as I spoke.","I was stoned and became the first martyr."],"Acts 6–7"],
+["Paul",["I was born in Tarsus.","I made tents for a living.","I was blinded for three days near Damascus.","I wrote Romans and many other letters."],"Acts 9; 18; 22"],
+["Barnabas",["I sold a field and gave the money to the apostles.","My name means son of consolation.","I spoke up for Saul when others feared him.","I went with Paul on his first missionary journey."],"Acts 4; 9; 13"],
+["Lydia",["I came from Thyatira.","I prayed by a riverside in Philippi.","I sold purple cloth.","I opened my home to Paul and Silas."],"Acts 16"],
+["Timothy",["My grandmother was Lois.","My mother was Eunice.","I was told, “Let no man despise thy youth.”","Two of Paul's letters carry my name."],"1 and 2 Timothy"]
+];
+/* memory match pairs */
+const PAIRS=[["Noah","Ark"],["Moses","Burning bush"],["David","Sling"],["Samson","Long hair"],["Jonah","Great fish"],["Daniel","Lions' den"],["Joseph","Coat of colours"],["Eve","Forbidden fruit"],["Jacob","Ladder dream"],["Gideon","Fleece"],["Elijah","Fire on Carmel"],["Solomon","Wisdom"],["Esther","Queen of Persia"],["Ruth","Boaz"],["Rahab","Scarlet thread"],["Aaron","Golden calf"],["Zacchaeus","Sycomore tree"],["Paul","Damascus road"],["Peter","Cock crowing"],["Thomas","Nail prints"],["Lazarus","Empty grave clothes"],["Judas","Thirty silver"],["Lydia","Purple cloth"],["Joshua","Jericho walls"],["Abraham","Isaac"],["Hannah","Samuel"],["Nehemiah","City wall"],["John","Patmos"],["Job","Boils"],["Balaam","Talking donkey"]];
+/* keep the lamp burning: [word, hint] */
+const LAMPW=[["SHEPHERD","David called the LORD this in Psalm 23"],["REDEEMER","Boaz was a picture of this"],["COVENANT","God's binding promise"],["TABERNACLE","Israel's tent of worship"],["RESURRECTION","What happened on the third day"],["PENTECOST","The Spirit came on this day"],["GETHSEMANE","The garden where Jesus prayed"],["GOLGOTHA","The place of a skull"],["PARABLE","A story Jesus told with a deeper meaning"],["DISCIPLE","A learner who follows"],["REPENTANCE","Turning back to God"],["RIGHTEOUSNESS","Abraham's faith was counted as this"],["SALVATION","God's rescue"],["BAPTISM","What John did in the Jordan"],["EMMANUEL","God with us"],["MESSIAH","The Anointed One"],["GALILEE","The sea Jesus walked on"],["JERUSALEM","The city of David"],["PASSOVER","Remembered with lamb and unleavened bread"],["WILDERNESS","Israel wandered here for forty years"],["OBEDIENCE","Better than sacrifice"],["THANKSGIVING","Add this to your prayers"],["COMFORTER","A name for the Holy Ghost"],["MERCY","New every morning"],["WISDOM","Solomon asked for this"],["FAITHFUL","Well done, good and ___ servant"],["BEATITUDES","Blessed are the poor in spirit…"],["FORGIVENESS","Seventy times seven"],["MANNA","Bread from heaven"],["ALTAR","A place of sacrifice"],["PROPHET","One who speaks God's message"],["KINGDOM","Seek this first"],["CORNERSTONE","The stone the builders refused became this"],["LAMB","John said, Behold the ___ of God"],["VINEYARD","Labourers were hired for this in a parable"],["HOSANNA","The crowd shouted this with palm branches"],["ARMOUR","Put on the whole ___ of God"],["ETERNAL","The kind of life God gives"],["ANGEL","Gabriel is one"],["PSALMS","Israel's songbook"],["CREATION","Genesis 1 describes it"],["GOSPEL","It means good news"]];
+/* finish the verse: [reference in VERSES, missing word, three wrong words] */
+const FILL=[["Psalm 119:105","lamp",["shield","song","rock"]],["2 Timothy 3:16","inspiration",["command","kindness","power"]],["Hebrews 4:12","powerful",["gentle","faithful","ancient"]],["Psalm 1:2","meditate",["rejoice","walk","sing"]],["Matthew 4:4","bread",["water","gold","strength"]],["Isaiah 40:8","fadeth",["falleth","bloometh","sleepeth"]],["James 1:22","doers",["readers","lovers","keepers"]],["Psalm 119:11","hid",["written","sung","kept"]],["Jeremiah 15:16","eat",["read","keep","sing"]],["Psalm 119:18","wondrous",["hidden","holy","ancient"]],["Lamentations 3:22–23","morning",["evening","season","hour"]],["Psalm 46:10","still",["strong","glad","watchful"]],["Proverbs 3:5–6","understanding",["strength","riches","courage"]],["Isaiah 41:10","dismayed",["ashamed","angry","weary"]],["Matthew 11:28","rest",["peace","joy","bread"]],["Philippians 4:13","strengtheneth",["loveth","leadeth","forgiveth"]],["John 15:5","branches",["leaves","roots","flowers"]],["Psalm 34:8","taste",["come","hear","look"]],["Jeremiah 29:13","heart",["strength","mind","voice"]],["Psalm 63:1","thirsteth",["waiteth","singeth","hungereth"]],["Matthew 6:33","kingdom",["temple","city","glory"]],["Psalm 119:103","honey",["wine","bread","figs"]],["John 1:1","Word",["Light","Lamb","Spirit"]],["Psalm 19:7","converting",["feeding","guarding","lifting"]],["Colossians 3:16","richly",["daily","quietly","freely"]],["Romans 10:17","hearing",["seeing","praying","waiting"]],["Psalm 119:130","light",["peace","hope","strength"]],["Isaiah 55:11","void",["late","broken","silent"]],["1 Peter 2:2","milk",["honey","water","bread"]],["Romans 12:2","transformed",["comforted","forgiven","strengthened"]],["Psalm 16:11","joy",["grace","light","rest"]],["Galatians 6:9","weary",["proud","fearful","careless"]],["John 3:16","begotten",["beloved","faithful","holy"]],["Psalm 23:1","want",["fear","fall","wander"]],["Hebrews 13:8","yesterday",["always","before","above"]],["Philippians 4:4","Rejoice",["Trust","Abide","Rest"]],["Joshua 1:8","prosperous",["straight","peaceful","holy"]],["Romans 15:4","learning",["comfort","warning","healing"]]];
+/* events in Bible order */
+const EVENTS=["God creates the heavens and the earth","Adam and Eve eat the forbidden fruit","Noah's flood","The tower of Babel","God calls Abram to leave home","Isaac is born to Sarah","Jacob dreams of a ladder","Joseph is sold into Egypt","Moses meets God at the burning bush","Israel crosses the Red Sea","God gives the Ten Commandments","The walls of Jericho fall","Gideon defeats Midian","Samuel hears God call at night","Saul becomes Israel's first king","David defeats Goliath","David becomes king","Solomon builds the temple","The kingdom splits in two","Elijah on Mount Carmel","Assyria conquers the northern kingdom","Babylon destroys Jerusalem","The first exiles return home","Nehemiah rebuilds the walls","Jesus is born in Bethlehem","John baptizes Jesus","Jesus feeds the five thousand","Jesus raises Lazarus","Jesus rides into Jerusalem","The Last Supper","Jesus dies on the cross","The empty tomb","Jesus ascends to heaven","The Spirit comes at Pentecost","Stephen is stoned","Saul meets Jesus near Damascus","Peter preaches to Cornelius","Paul's first missionary journey","Paul and Silas sing in prison","Paul is shipwrecked on Malta","John sees the Revelation on Patmos"];
+/* true or false: [statement, is it true, the fact] */
+const TF=[
+["Moses led Israel into the promised land.",false,"Joshua did. Moses saw it from Mount Nebo."],
+["The shortest psalm is Psalm 117.",true,"It has only two verses."],
+["Paul was one of the original twelve apostles.",false,"Jesus called him later, on the Damascus road."],
+["Ruth was from Moab.",true,"She came to Bethlehem with Naomi."],
+["Noah took two of every clean animal.",false,"Clean beasts went in by sevens (Genesis 7:2)."],
+["The Bible says three wise men visited Jesus.",false,"It names three gifts, not the number of men."],
+["Jesus wept at the tomb of Lazarus.",true,"John 11:35."],
+["David was Solomon's father.",true,"His mother was Bathsheba."],
+["Jonah wanted to go to Nineveh.",false,"He sailed the other way, toward Tarshish."],
+["The book of Esther never mentions the name of God.",true,"His care for His people is still seen throughout."],
+["Peter walked on water.",true,"Until he looked at the wind (Matthew 14:29–30)."],
+["Elijah parted the Red Sea.",false,"That was Moses. Elijah parted the Jordan."],
+["Matthew was a tax collector.",true,"Matthew 9:9."],
+["Luke was a physician.",true,"Colossians 4:14."],
+["Samson was a king of Israel.",false,"He was a judge."],
+["There are 66 books in the Protestant Bible.",true,"39 in the Old Testament and 27 in the New."],
+["Goliath was from Gath.",true,"1 Samuel 17:4."],
+["Jesus was baptized in the Sea of Galilee.",false,"In the river Jordan."],
+["Sarah laughed when she heard she would have a son.",true,"Genesis 18:12. Isaac's name means laughter."],
+["The fruit in Eden is called an apple.",false,"Genesis only says fruit."],
+["Mary and Martha lived in Bethany.",true,"John 11:1."],
+["Barabbas was one of the disciples.",false,"He was the prisoner released instead of Jesus."],
+["Joseph forgave his brothers.",true,"“God meant it unto good” (Genesis 50:20)."],
+["John the Baptist was a relative of Jesus.",true,"Their mothers were related (Luke 1:36)."],
+["The Ten Commandments were given on Mount Carmel.",false,"On Mount Sinai."],
+["Daniel stopped praying when it became illegal.",false,"He prayed three times a day as before (Daniel 6:10)."],
+["Aaron was the brother of Moses.",true,"And Miriam was their sister."],
+["Psalms is in the New Testament.",false,"It is in the Old Testament."],
+["The disciples were first called Christians at Antioch.",true,"Acts 11:26."],
+["Jesus rode a horse into Jerusalem.",false,"He rode an ass's colt (John 12:14–15)."],
+["Abraham was called the friend of God.",true,"James 2:23."],
+["Judas received fifty pieces of silver.",false,"Thirty (Matthew 26:15)."],
+["Cain killed Abel.",true,"Genesis 4:8."],
+["Paul wrote the book of Acts.",false,"Luke is traditionally its author."],
+["King Saul tried to kill David.",true,"More than once (1 Samuel 18–19)."],
+["Lot's wife became a pillar of salt.",true,"Genesis 19:26."],
+["Jesus fasted for forty days in the wilderness.",true,"Matthew 4:2."],
+["The fruit of the Spirit is listed in Romans.",false,"In Galatians 5:22–23."],
+["Nebuchadnezzar was king of Babylon.",true,"He took Daniel captive."],
+["Thomas betrayed Jesus.",false,"Judas Iscariot did."],
+["Zacharias could not speak until John was born.",true,"Luke 1:20 and 1:64."],
+["Isaiah was swallowed by a great fish.",false,"Jonah was."],
+["The veil of the temple tore when Jesus died.",true,"Matthew 27:51."],
+["God rested on the sixth day.",false,"On the seventh day (Genesis 2:2)."]
+];
+/* the road: a new place as your reading days add up */
+const ROAD=[
+[0,"Eden","Where God first walked with people.","Genesis 2"],
+[3,"Mount Ararat","The ark came to rest and a rainbow sealed the promise.","Genesis 8–9"],
+[7,"Bethel","Jacob slept on a stone and woke to say, “The LORD is in this place.”","Genesis 28"],
+[14,"The Red Sea","A road opened where there was none.","Exodus 14"],
+[21,"Mount Sinai","God gave His law to the people He had rescued.","Exodus 19–20"],
+[40,"The Jordan","Israel stepped into the water and it stopped.","Joshua 3"],
+[60,"Bethlehem","A shepherd boy was anointed here, and later the King was born here.","1 Samuel 16; Luke 2"],
+[90,"Mount Carmel","Fire fell, and the people said, “The LORD, he is the God.”","1 Kings 18"],
+[120,"Galilee","“Follow me,” He said, and they left their nets.","Matthew 4"],
+[180,"Gethsemane","“Not my will, but thine, be done.”","Luke 22"],
+[240,"The empty tomb","“He is not here, but is risen.”","Luke 24"],
+[300,"Damascus road","A light from heaven turned an enemy into an apostle.","Acts 9"],
+[365,"The New Jerusalem","The city has no need of the sun, for the Lamb is its light.","Revelation 21"]
 ];
 
 /* ================= STATE ================= */
 const KEY="lamp-v2";
 const blank=()=>({name:"",plan:"year",day:0,planStart:"",days:{},graced:{},chapters:0,journal:[],points:0,earned:0,owned:[],theme:"parchment",
-  shields:0,decades:0,gameDay:{},memDay:"",prayed:"",seen:[],plansDone:0,pack:"basics",ticks:{d:"",c:[]},updated:0});
+  shields:0,decades:0,gameDay:{},memDay:"",prayed:"",seen:[],plansDone:0,pack:"basics",ticks:{d:"",c:[]},updated:0,wins:{},decks:{},msgRead:{},msgDay:"",msgSaved:[],prayers:[],ver:""});
 let S;
 try{S=Object.assign(blank(),JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){S=blank()}
 let DB=null,dirty=new Set(),syncT=null,syncing=false,again=false;
@@ -511,7 +857,7 @@ function best(){const ks=[...new Set([...Object.keys(S.days),...Object.keys(S.gr
 const daysRead=()=>Object.keys(S.days).length;
 const rank=k=>k<RANKS.length?RANKS[k]:RANKS[RANKS.length-1]+" "+"★".repeat(Math.min(5,k-RANKS.length+1));
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("on"),2600)}
-function confetti(n=60){const c=["#b8862b","#7a3b2e","#e0b35a","#4f7a3a","#8fb1ff","#f1e2bf"];for(let i=0;i<n;i++){const s=document.createElement("i");s.className="spark";s.style.left=Math.random()*100+"vw";s.style.top=(-10-Math.random()*30)+"px";s.style.background=c[i%c.length];s.style.animationDelay=Math.random()*.5+"s";document.body.appendChild(s);setTimeout(()=>s.remove(),2400)}}
+function confetti(n=60){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;const c=["#b8862b","#7a3b2e","#e0b35a","#4f7a3a","#8fb1ff","#f1e2bf"];for(let i=0;i<n;i++){const s=document.createElement("i");s.className="spark";s.style.left=Math.random()*100+"vw";s.style.top=(-10-Math.random()*30)+"px";s.style.background=c[i%c.length];s.style.animationDelay=Math.random()*.5+"s";document.body.appendChild(s);setTimeout(()=>s.remove(),2400)}}
 
 /* modal dialog: returns Promise of value / true / null */
 const queue=[];let modalOpen=false;
@@ -549,8 +895,8 @@ function applyGrace(){
 }
 
 /* ================= TODAY ================= */
-let mem=0,ahead=false;const verse=VERSES[doy()%VERSES.length];
-function renderVerse(){
+let mem=0,ahead=false;const todaysVerse=()=>VERSES[doy()%VERSES.length];
+function renderVerse(){const verse=todaysVerse();
   const words=verse[0].split(" ");
   $("votd").innerHTML=words.map((w,i)=>{const hide=mem===3||(mem===1&&i%3===1)||(mem===2&&i%3!==0);
     if(!hide)return `<span class="w">${esc(w)}</span>`;
@@ -574,11 +920,12 @@ function renderHeader(){
   $("navDot").style.display=read?"none":"block";
   const st=streak(),hr=new Date().getHours();
   $("nag").style.display=read?"none":"block";
-  $("nag").textContent=st>0?(hr>=19?`⏰ Only a few hours left to keep your ${st}-day streak!`:`⏰ Today's reading is waiting. Keep your ${st}-day streak alive!`):"⏰ Today's reading is waiting for you.";
+  $("nag").textContent=st>0?(hr>=19?`⏰ Only a few hours left to keep your ${st}-day streak!`:`Today's reading is waiting. Keep your ${st}-day streak alive!`):"Today's reading is waiting for you.";
   const dr=daysRead(),into=dr%10;
   $("rewardBar").style.width=(into*10)+"%";
   $("rewardText").textContent=`${10-into} more reading day${10-into===1?"":"s"} until your next reward chest 🎁 (points + Grace Day + new title)`;
   $("rankLine").textContent="Title: "+rank(S.decades);
+  renderSky();
 }
 function renderToday(){
   renderHeader();renderVerse();
@@ -607,14 +954,18 @@ $("prayBtn").onclick=()=>{if(S.prayed!==today()){S.prayed=today();addPts(2,"for 
 $("aheadBtn").onclick=()=>{ahead=true;renderToday();scrollTo({top:0,behavior:"smooth"})};
 $("playBtn").onclick=()=>go("play");
 
+/* keep half-written reflections if the app closes while you read in the NLT */
+let draftT=null;const JF=["jS","jO","jA","jP"];
+try{const d=JSON.parse(localStorage.getItem("lamp-draft")||"{}");JF.forEach(i=>{if(d[i])$(i).value=d[i]})}catch(e){}
+JF.forEach(i=>$(i).addEventListener("input",()=>{clearTimeout(draftT);draftT=setTimeout(()=>{try{localStorage.setItem("lamp-draft",JSON.stringify(Object.fromEntries(JF.map(k=>[k,$(k).value]))))}catch(e){}},300)}));
 function takeJournal(ref){
   const e={s:$("jS").value.trim(),o:$("jO").value.trim(),a:$("jA").value.trim(),p:$("jP").value.trim()};
   if(!(e.s||e.o||e.a||e.p))return false;
   S.journal.unshift({id:Date.now(),date:today(),ref,...e});dirty.add(mkey(today()));
-  ["jS","jO","jA","jP"].forEach(i=>$(i).value="");return true;
+  ["jS","jO","jA","jP"].forEach(i=>$(i).value="");clearTimeout(draftT);try{localStorage.removeItem("lamp-draft")}catch(e){}return true;
 }
 function finishDay(n,ref){
-  const first=!S.days[today()],st0=streak();
+  const first=!S.days[today()],st0=streak(),verse=todaysVerse();
   const wrote=takeJournal(ref);
   S.days[today()]=(S.days[today()]||0)+n;S.chapters+=n;
   let pts=first?10:5;if(wrote)pts+=5;const st=streak();if(first&&st>=2)pts+=Math.min(st,10);
@@ -623,10 +974,10 @@ function finishDay(n,ref){
   dialog({icon:first&&st>st0&&st>1?"🔥":"✨",title:first?(st>1?`${st} days in a row!`:"Well done!"):"Extra reading!",
     html:`<p><b>${msgs[0]}</b></p><p class="muted" style="font-family:var(--serif)">“${esc(verse[0])}” — ${esc(verse[1])}</p>
     ${first?`<p class="small">Now tap <b>Stop today's reminders</b> so your phone stops nudging you.</p>`:""}`});
-  const hit=MILESTONES.find(m=>mval(m)>=m.n&&!S.seen.includes(m.l));
-  if(hit){S.seen.push(hit.l);dialog({icon:"🏅",title:"Milestone: "+hit.l,text:"“Well done, thou good and faithful servant.” — Matthew 25:21"})}
-  checkDecade();save();renderAll();
+  milestones();checkDecade();save();renderAll();
 }
+function milestones(){const hit=MILESTONES.find(m=>mval(m)>=m.n&&!S.seen.includes(m.l));
+  if(hit){S.seen.push(hit.l);save();dialog({icon:"🏅",title:"Milestone: "+hit.l,text:"“Well done, thou good and faithful servant.” — Matthew 25:21"})}}
 $("doneBtn").onclick=()=>{
   const p=plan();if(S.day>=p.days){toast("Plan complete — pick a new plan in the Plan tab.");return}
   const c=chunk(p,S.day);S.day++;
@@ -666,11 +1017,15 @@ $("planList").onclick=async e=>{
 function renderPlay(){
   const open=!!S.days[today()];
   $("playLocked").style.display=open?"none":"block";$("playOpen").style.display=open?"block":"none";
-  const lv=g=>`Level ${level(g)}`+(S.gameDay[g]===today()?" · today's bonus earned ✓":" · +5 ⭐ for first win today");
-  $("wsLv").textContent=lv("ws");$("vbLv").textContent=lv("vb");$("boLv").textContent=lv("bo");
-  $("shop").innerHTML=SHOP.map(it=>{const own=!it.multi&&has(it.id),locked=it.req&&!has(it.req);
-    return `<div class="shop"><div><b>${esc(it.n)}</b><div class="small muted">${esc(it.d)}${it.id==="shield"?` · you have ${S.shields}`:""}${locked?" · unlock the previous level first":""}</div></div>
-    ${own?'<span class="tag">Owned ✓</span>':`<button class="btn ${S.points>=it.c&&!locked?"gold":"ghost"} sm" data-buy="${it.id}" ${locked?"disabled":""}>⭐ ${it.c}</button>`}</div>`}).join("");
+  const gd=gameOfDay(),G=GAMES.find(x=>x.id===gd),won=S.gameDay[gd]===today();
+  $("gotd").innerHTML=`<button class="gotd" data-game="${gd}"><span class="mi">${G.i}</span><span><span class="small">Game of the day</span><b>${G.n}</b><span class="small">${won?"Double points earned today ✓":"Double points on your first win today"}</span></span></button>`;
+  $("gtiles").innerHTML=GAMES.map(g=>`<button class="gt" data-game="${g.id}"><span class="mi">${g.i}</span><b>${g.n}</b><span class="small muted">${g.d}</span><span class="small gl">${LEVELED.includes(g.id)?`Level ${level(g.id)}, ${gp(g.id)} ⭐`:g.id==="wh"?"5 to 11 ⭐":g.id==="tf"?"1 ⭐ per answer":"5 ⭐"}${S.gameDay[g.id]===today()?" ✓":" +5"}</span></button>`).join("");
+  const item=it=>{const own=!it.multi&&has(it.id),locked=it.req&&!has(it.req);
+    return `<div class="shop"><div><b>${esc(it.n)}</b><div class="small muted">${esc(it.d)}${it.id==="shield"?`. You have ${S.shields}.`:""}${locked?". Unlock the previous level first.":""}</div></div>
+    ${own?'<span class="tag">Owned ✓</span>':`<button class="btn ${S.points>=it.c&&!locked?"gold":"ghost"} sm" data-buy="${it.id}" ${locked?"disabled":""}>⭐ ${it.c}</button>`}</div>`};
+  const kind=it=>it.id==="shield"?"Protect your streak":it.id.startsWith("th-")?"Themes":it.id.startsWith("pk-")?"Word packs":"Game levels";
+  const opened=[...$("shop").querySelectorAll("details[open]")].map(d=>d.dataset.k);
+  $("shop").innerHTML=["Protect your streak","Game levels","Themes","Word packs"].map((k,i)=>{const its=SHOP.filter(x=>kind(x)===k);return `<details class="sg" data-k="${k}" ${opened.includes(k)||(!opened.length&&i===0)?"open":""}><summary><b>${k}</b><span class="small muted">${k==="Protect your streak"?`${S.shields} saved`:`${its.filter(x=>has(x.id)).length} of ${its.length} owned`}</span></summary>${its.map(item).join("")}</details>`}).join("");
 }
 $("shop").onclick=async e=>{
   const id=e.target.dataset&&e.target.dataset.buy;if(!id)return;const it=SHOP.find(x=>x.id===id);
@@ -681,16 +1036,139 @@ $("shop").onclick=async e=>{
   if(it.id.startsWith("pk-"))S.pack=it.id.slice(3);
   save();applyTheme();renderAll();confetti(40);toast("Unlocked: "+it.n);
 };
-document.querySelectorAll(".game").forEach(g=>g.onclick=()=>startGame(g.dataset.game));
-function gameShell(title,body){$("gameMenu").style.display="none";const a=$("gameArea");a.style.display="block";
-  a.innerHTML=`<div class="row between" style="margin:10px 0"><button class="btn ghost sm" id="gBack">← Games</button><h2>${title}</h2><button class="btn ghost sm" id="gNew">New</button></div>${body}`;
+$("gameMenu").addEventListener("click",e=>{const b=e.target.closest("[data-game]");if(b)startGame(b.dataset.game)});
+function gameShell(title,body){clearInterval(gameTimer);gameTimer=null;$("gameMenu").style.display="none";const a=$("gameArea");a.style.display="block";
+  a.innerHTML=`<div class="row between" style="margin:10px 0"><button class="btn ghost sm" id="gBack">← Games</button><h2 style="text-align:center">${title}</h2><button class="btn ghost sm" id="gNew">New</button></div>${body}`;scrollTo(0,0);
   $("gBack").onclick=closeGame;}
-function closeGame(){$("gameArea").style.display="none";$("gameMenu").style.display="block";renderPlay()}
-function win(g,title,text){
-  let bonus="";if(S.gameDay[g]!==today()){S.gameDay[g]=today();addPts(5);bonus="<p><b>+5 ⭐ first win today!</b></p>";save();renderHeader()}
-  confetti(70);dialog({icon:"🏆",title,html:`${bonus}<p class="muted">${text}</p>`,ok:"Play again"}).then(()=>startGame(g));
+function closeGame(){clearInterval(gameTimer);gameTimer=null;$("gameArea").style.display="none";$("gameMenu").style.display="block";renderPlay()}
+/* every win pays; the first win of the day in each game adds 5, and the game of the day doubles its first win */
+function win(g,title,text,pts){
+  const first=S.gameDay[g]!==today(),base=pts||gp(g);let total=base,why="";
+  if(first){S.gameDay[g]=today();total+=5;why="includes 5 for your first win today";if(g===gameOfDay()){total*=2;why="doubled, because it's the game of the day"}}
+  S.wins[g]=(S.wins[g]||0)+1;addPts(total);save();renderHeader();confetti(70);
+  again2(g,{icon:"🏆",title,html:`<p class="big">+${total} ⭐</p>${why?`<p class="small muted" style="margin-top:0">${why}</p>`:""}<p>${esc(text)}</p>`});milestones();
 }
-function startGame(g){({ws:wordSearch,vb:verseBuilder,bo:booksOrder})[g]()}
+function tryAgain(g,title,text,pts){if(pts){addPts(pts);save();renderHeader()}
+  again2(g,{icon:"🌱",title,html:`${pts?`<p class="big">+${pts} ⭐</p>`:""}<p>${esc(text)}</p>`})}
+function again2(g,o){dialog({...o,ok:"Play again",cancel:"More games"}).then(v=>v?startGame(g):closeGame())}
+function startGame(g){({ws:wordSearch,vb:verseBuilder,bo:booksOrder,tr:trivia,wh:whoAmI,mm:memoryMatch,fv:finishVerse,lw:lampWord,tl:timeline,tf:trueFalse})[g]()}
+
+/* --- shared pieces for the newer games --- */
+const GAMES=[
+ {id:"tr",n:"Bible Trivia",i:"💡",d:"8 questions"},
+ {id:"wh",n:"Who Am I?",i:"🎭",d:"Guess from clues"},
+ {id:"mm",n:"Memory Match",i:"🃏",d:"Find the pairs"},
+ {id:"fv",n:"Finish the Verse",i:"✍️",d:"Fill the missing word"},
+ {id:"lw",n:"Keep the Lamp Lit",i:"🪔",d:"Guess the hidden word"},
+ {id:"tl",n:"Bible Timeline",i:"🗺️",d:"Put events in order"},
+ {id:"tf",n:"True or False",i:"⚡",d:"Beat the 60 seconds"},
+ {id:"ws",n:"Word Search",i:"🔎",d:"Find the words"},
+ {id:"vb",n:"Verse Builder",i:"🧩",d:"Rebuild a verse"},
+ {id:"bo",n:"Books in Order",i:"📚",d:"Sort the books"},
+];
+const LEVELED=["ws","vb","bo","tr","mm","lw","tl"];
+const GP=[5,8,12];
+const gameOfDay=()=>GAMES[dayNo()%GAMES.length].id;
+const gp=g=>GP[level(g)-1];
+let gameTimer=null;
+/* deal n items without repeating any until the whole set has been used */
+function deal(name,size,n,ok){
+  if(!S.decks)S.decks={};let dk=S.decks[name];if(!dk||dk.size!==size)dk=S.decks[name]={size,used:[]};
+  const all=[...Array(size).keys()].filter(i=>!ok||ok(i));let free=all.filter(i=>!dk.used.includes(i));
+  let pick=shuffle(free).slice(0,n);
+  if(pick.length<n){dk.used=dk.used.filter(i=>!all.includes(i));pick=pick.concat(shuffle(all.filter(i=>!pick.includes(i))).slice(0,n-pick.length))}
+  dk.used=dk.used.concat(pick);save();return pick;
+}
+const dots=(n,res)=>`<div class="dots">${Array.from({length:n},(_,i)=>`<i class="${res[i]===true?"ok":res[i]===false?"no":i===res.length?"now":""}"></i>`).join("")}</div>`;
+
+/* one question at a time; items: {q,a,wrong[],note} */
+function quizRun(g,title,items,need,done){
+  const res=[];
+  const show=()=>{const it=items[res.length],opts=shuffle([it.a,...it.wrong]);
+    $("qz").innerHTML=`${dots(items.length,res)}<div class="card q"><div class="qt">${it.q}</div></div><div class="opts">${opts.map(o=>`<button data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div><div id="qn"></div>`;
+    let lock=false;
+    $("qz").querySelector(".opts").onclick=e=>{const b=e.target.closest("button");if(!b||lock)return;lock=true;
+      const right=b.dataset.o===it.a;res.push(right);
+      $("qz").querySelectorAll(".opts button").forEach(x=>{x.disabled=true;if(x.dataset.o===it.a)x.classList.add("right");else if(x===b)x.classList.add("wrong")});
+      $("qz").querySelector(".dots").outerHTML=dots(items.length,res);
+      const last=res.length===items.length;
+      $("qn").innerHTML=`<p class="note"><b>${right?"Yes!":"Not this time."}</b> ${it.note}</p><button class="btn gold" id="qNext">${last?"See my score":"Next"}</button>`;
+      $("qNext").onclick=()=>{if(!last)return show();
+        const sc=res.filter(Boolean).length;
+        if(sc>=need)win(g,sc===items.length?"Perfect score!":"Well done!",`${sc} of ${items.length} correct.`+(done?" "+done:""));
+        else tryAgain(g,`${sc} of ${items.length} correct`,`You need ${need} for a win, but every right answer still counts.`,sc)};
+      $("qNext").scrollIntoView({block:"nearest",behavior:"smooth"});
+    }};
+  gameShell(title,`<div id="qz"></div>`);$("gNew").onclick=()=>startGame(g);show();
+}
+
+function trivia(){
+  const lv=level("tr"),n=8;
+  const main=deal("tr"+lv,TRIVIA.length,lv===1?n:6,i=>TRIVIA[i][0]===lv);
+  const extra=lv===1?[]:deal("tr"+(lv-1),TRIVIA.length,2,i=>TRIVIA[i][0]===lv-1);
+  quizRun("tr","Bible Trivia",shuffle(main.concat(extra)).map(i=>{const t=TRIVIA[i];return{q:esc(t[1]),a:t[2],wrong:t.slice(3,6),note:"Read it in "+esc(t[6])+"."}}),6);
+}
+function finishVerse(){
+  const p=deal("fv",FILL.length,6);
+  quizRun("fv","Finish the Verse",p.map(i=>{const [ref,w,wrong]=FILL[i],v=VERSES.find(x=>x[1]===ref)[0];
+    return{q:"“"+esc(v).replace(new RegExp("\\b"+w+"\\b"),'<span class="blank">&nbsp;</span>')+"”",a:w,wrong,note:esc(ref)+" (KJV)"}}),5);
+}
+function whoAmI(){
+  const i=deal("wh",WHO.length,1)[0],[name,clues,ref]=WHO[i];let shown=1,over=false;
+  const opts=shuffle([name,...shuffle(WHO.map(w=>w[0]).filter(x=>x!==name)).slice(0,7)]);
+  gameShell("Who Am I?",`<p class="small muted">Fewer clues, more points. A wrong guess reveals the next clue.</p><div class="card" id="wc"></div><div class="opts two" id="wo">${opts.map(o=>`<button data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div><button class="btn ghost" id="wm" style="margin-top:12px">Show another clue</button>`);
+  $("gNew").onclick=whoAmI;
+  const draw=()=>{$("wc").innerHTML=clues.slice(0,shown).map((c,k)=>`<p class="clue ${k===shown-1?"new":""}">${esc(c)}</p>`).join("")+`<p class="small muted" style="margin:8px 0 0">Worth ${5+(4-shown)*2} ⭐ now</p>`;$("wm").style.display=shown<4?"block":"none"};
+  draw();$("wm").onclick=()=>{if(shown<4){shown++;draw()}};
+  $("wo").onclick=e=>{const b=e.target.closest("button");if(!b||over||b.disabled)return;
+    if(b.dataset.o===name){over=true;b.classList.add("right");setTimeout(()=>win("wh","You found "+name+"!",`${shown===1?"With just one clue!":`You used ${shown} clues.`} Read the story in ${ref}.`,5+(4-shown)*2),350)}
+    else{b.disabled=true;b.classList.add("wrong");if(shown<4){shown++;draw()}else{over=true;setTimeout(()=>tryAgain("wh","I am "+name,`Read my story in ${ref}.`,0),450)}}};
+}
+function memoryMatch(){
+  const lv=level("mm"),k=[6,8,10][lv-1];const ps=deal("mm",PAIRS.length,k);
+  const cards=shuffle(ps.flatMap(i=>[{p:i,t:PAIRS[i][0],a:1},{p:i,t:PAIRS[i][1],a:0}]));let open=[],moves=0,found=0,busy=false;
+  gameShell("Memory Match",`<div class="row between small muted"><span>Match each person with their story.</span><span id="mmv">0 turns</span></div>
+   <div class="mem" style="grid-template-columns:repeat(${lv===1?3:4},1fr)">${cards.map((c,i)=>`<button data-i="${i}" aria-label="Hidden card ${i+1}"><span class="in"><span class="bk">🪔</span><span class="fr ${c.a?"":"alt"}">${esc(c.t)}</span></span></button>`).join("")}</div>`);
+  $("gNew").onclick=memoryMatch;const box=$("gameArea").querySelector(".mem"),bs=[...box.children];
+  box.onclick=e=>{const b=e.target.closest("button");if(!b||busy)return;const i=+b.dataset.i;if(open.includes(i)||b.classList.contains("got"))return;
+    b.classList.add("up");b.setAttribute("aria-label",cards[i].t);open.push(i);if(open.length<2)return;
+    moves++;$("mmv").textContent=moves+(moves===1?" turn":" turns");const [x,y]=open;
+    if(cards[x].p===cards[y].p){bs[x].classList.add("got");bs[y].classList.add("got");open=[];found++;
+      if(found===k)setTimeout(()=>win("mm","All pairs found!",`You matched ${k} pairs in ${moves} turns.`),600)}
+    else{busy=true;setTimeout(()=>{[x,y].forEach(j=>{bs[j].classList.remove("up");bs[j].setAttribute("aria-label","Hidden card "+(j+1))});open=[];busy=false},950)}};
+}
+function lampWord(){
+  const lv=level("lw"),max=[7,6,5][lv-1],[w,hint]=LAMPW[deal("lw",LAMPW.length,1)[0]];let oil=max,got=new Set(),over=false;
+  gameShell("Keep the Lamp Lit",`<div class="lampbox">${lampSVG("lwl")}</div><p class="small muted" style="text-align:center;margin:0" id="lwo"></p>
+   <div class="hid" id="lwh"></div><p style="text-align:center;margin:4px 0 12px">${esc(hint)}</p>
+   <div class="keys" id="lwk">${"ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map(c=>`<button data-c="${c}">${c}</button>`).join("")}</div>`);
+  $("gNew").onclick=lampWord;
+  const draw=()=>{$("lwh").innerHTML=w.split("").map(c=>`<span>${got.has(c)?c:"&nbsp;"}</span>`).join("");$("lwo").textContent=oil?`${oil} drop${oil===1?"":"s"} of oil left`:"The lamp went out";setFlame("lwl",oil/max)};
+  draw();
+  $("lwk").onclick=e=>{const b=e.target.closest("button");if(!b||over||b.disabled)return;b.disabled=true;const c=b.dataset.c;
+    if(w.includes(c)){got.add(c);b.classList.add("right");draw();if([...w].every(x=>got.has(x))){over=true;setTimeout(()=>win("lw","Your lamp is still burning!",`The word was ${w}. You had ${oil} drop${oil===1?"":"s"} of oil left.`),450)}}
+    else{oil--;b.classList.add("wrong");if(!oil){over=true;[...w].forEach(x=>got.add(x));setTimeout(()=>tryAgain("lw","The lamp went out",`The word was ${w}. Refill the oil and try another.`,0),900)}draw()}};
+}
+function timeline(){
+  const lv=level("tl"),k=[4,6,8][lv-1];const order=shuffle(EVENTS.map((_,i)=>i)).slice(0,k).sort((a,b)=>a-b);let pos=0,miss=0;
+  gameShell("Bible Timeline",`<p class="small muted">Tap what happened first, then next, until the story is in order.</p><ol class="tline" id="tla"></ol><div class="opts" id="tlo">${shuffle(order).map(i=>`<button data-i="${i}">${esc(EVENTS[i])}</button>`).join("")}</div><p class="small muted" id="tlm"></p>`);
+  $("gNew").onclick=timeline;
+  $("tlo").onclick=e=>{const b=e.target.closest("button");if(!b)return;
+    if(+b.dataset.i===order[pos]){pos++;$("tla").insertAdjacentHTML("beforeend",`<li>${esc(b.textContent)}</li>`);b.remove();
+      if(pos===k)setTimeout(()=>win("tl","The story is in order!",miss?`${miss} slip${miss>1?"s":""} along the way.`:"Not one slip!"),350)}
+    else{miss++;b.classList.add("shake");setTimeout(()=>b.classList.remove("shake"),350);$("tlm").textContent="Something else comes before that. Slips: "+miss}};
+}
+function trueFalse(){
+  const ids=deal("tf",TF.length,TF.length);let p=0,ok=0,seen=0,left=60,lock=false;
+  gameShell("True or False",`<div id="tfb"><div class="card" style="text-align:center"><h3>Ready?</h3><p class="muted">You have 60 seconds. Every right answer is worth 1 ⭐, and 10 right is a win.</p><button class="btn gold" id="tfs">Start</button></div></div>`);
+  $("gNew").onclick=trueFalse;
+  const end=()=>{clearInterval(gameTimer);gameTimer=null;const t=`${ok} right out of ${seen}.`;if(ok>=10)win("tf","Time! What a run!",t,ok);else tryAgain("tf","Time!",t+" Reach 10 for a win.",ok)};
+  const show=()=>{lock=false;if(p>=ids.length)return end();$("tfq").innerHTML=`<div class="qt">${esc(TF[ids[p]][0])}</div>`};
+  $("tfs").onclick=()=>{$("tfb").innerHTML=`<div class="row between"><b id="tft">60 seconds</b><b id="tfc">0 right</b></div><div class="bar" style="margin:8px 0"><i id="tfi" style="width:100%"></i></div><div class="card q" id="tfq"></div><div class="row"><button class="btn gold" data-a="1">True</button><button class="btn" data-a="0">False</button></div><p class="note" id="tfn" aria-live="polite"></p>`;
+    show();gameTimer=setInterval(()=>{left--;$("tft").textContent=left+" seconds";$("tfi").style.width=left/60*100+"%";if(left<=0)end()},1000);
+    $("tfb").onclick=e=>{const a=e.target.dataset&&e.target.dataset.a;if(a==null||lock||left<=0)return;lock=true;const it=TF[ids[p]],r=(a==="1")===it[1];seen++;if(r)ok++;
+      $("tfc").textContent=ok+" right";$("tfn").innerHTML=`<b>${r?"Right.":"It's "+(it[1]?"true":"false")+"."}</b> ${esc(it[2])}`;p++;setTimeout(()=>{if(gameTimer)show()},r?500:1300)}};
+}
 
 /* --- Word search --- */
 function wordSearch(){
@@ -756,6 +1234,99 @@ function booksOrder(){
     else{miss++;b.classList.add("shake");setTimeout(()=>b.classList.remove("shake"),350);$("boM").textContent=`Slips: ${miss}`}};
 }
 
+/* ================= GROW: messages, prayers ================= */
+const dayNo=()=>Math.round((parse(today())-new Date(2026,0,1,12))/864e5);
+const mid=(t,k)=>TOPICS[t].id+"-"+k;
+function todaysMsg(){const T=TOPICS.length,d=dayNo(),k=((d%(T*3))+T*3)%(T*3);return [k%T,Math.floor(k/T)]}
+const msgCount=()=>Object.keys(S.msgRead).length;
+function refLink(ref){const m=ref.match(/^(.+) (\d+):(\d+)/);if(!m)return "";const bi=B(m[1]==="Psalm"?"Psalms":m[1]);return bi<0?"":nlt(bi,m[2],m[3])}
+function renderGrow(){
+  const [t,k]=todaysMsg(),m=TOPICS[t].m[k],rd=S.msgRead[mid(t,k)]===today();
+  const card=`<div class="mtop"><span class="mi">${TOPICS[t].i}</span><div><div class="small muted">Today's message is on ${esc(TOPICS[t].n.toLowerCase())}</div><h2>${esc(m[0])}</h2></div></div>`;
+  $("msgToday").innerHTML=card+`<button class="btn ${rd?"ghost":"gold"}" data-msg="${t},${k}" style="margin-top:12px">${rd?"Read it again":"Read today's message"}</button>`;
+  $("growToday").innerHTML=$("msgToday").innerHTML;
+  $("feel").innerHTML=FEEL.map(f=>`<button data-feel="${f[1]}">${esc(f[0])}</button>`).join("");
+  $("topics").innerHTML=TOPICS.map((x,i)=>{const r=x.m.filter((_,j)=>S.msgRead[mid(i,j)]).length;return `<button class="topic" data-topic="${i}"><span class="mi">${x.i}</span><b>${esc(x.n)}</b><span class="small muted">${r===3?"All read ✓":r+" of 3 read"}</span></button>`}).join("");
+  const sv=S.msgSaved.map(id=>{const i=id.lastIndexOf("-"),a=TOPICS.findIndex(x=>x.id===id.slice(0,i)),b=+id.slice(i+1);return a<0?"":`<button class="line" data-msg="${a},${b}"><b>${esc(TOPICS[a].m[b][0])}</b><span class="small muted">${esc(TOPICS[a].m[b][2])}</span></button>`}).join("");
+  $("savedMsgs").innerHTML=sv||`<p class="muted small" style="margin:6px 0 0">Tap “Save” on any message to keep it here.</p>`;
+  const act=S.prayers.filter(p=>!p.ans),ans=S.prayers.filter(p=>p.ans);
+  $("prayList").innerHTML=(act.map(p=>`<div class="pr"><span>${esc(p.t)}</span><button class="btn ghost sm" data-ans="${p.id}">Answered</button><button class="x" data-pdel="${p.id}" aria-label="Remove">×</button></div>`).join("")||`<p class="muted small">Add a person or a need, and come back to pray for it.</p>`)
+   +(ans.length?`<details style="margin-top:10px"><summary>Answered prayers (${ans.length})</summary>${ans.map(p=>`<div class="pr"><span>${esc(p.t)}<br><span class="small muted">Answered ${parse(p.ans).toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"})}</span></span><button class="x" data-pdel="${p.id}" aria-label="Remove">×</button></div>`).join("")}</details>`:"");
+}
+function closeMsg(){$("msgView").style.display="none";$("growMenu").style.display="block";renderGrow()}
+function openMsg(t,k){
+  if(!$("v-grow").classList.contains("on"))go("grow");
+  const T=TOPICS[t],m=T.m[k],id=mid(t,k);$("growMenu").style.display="none";const v=$("msgView");v.style.display="block";
+  const saved=()=>S.msgSaved.includes(id),link=refLink(m[2]);
+  v.innerHTML=`<button class="btn ghost sm" id="mBack">← All messages</button>
+   <article class="msg"><div class="muted">${T.i} ${esc(T.n)}</div><h1>${esc(m[0])}</h1>
+   <blockquote>${esc(m[1])}<cite>${esc(m[2])} (KJV)${link?` <a href="${link}" target="_blank" rel="noopener">Read in NLT</a>`:""}</cite></blockquote>
+   <p>${esc(m[3])}</p>
+   <div class="do"><h3>Do this today</h3><p>${esc(m[4])}</p></div>
+   <h3>Pray</h3><p class="pray">${esc(m[5])}</p>
+   <button class="btn gold" id="mAmen"></button>
+   <div class="row" style="margin-top:10px"><button class="btn ghost" id="mSave"></button><button class="btn ghost" id="mShare">Share</button></div>
+   <button class="btn ghost" id="mNext" style="margin-top:10px">Next on ${esc(T.n.toLowerCase())}</button></article>`;
+  const lab=()=>{$("mAmen").textContent=S.msgRead[id]===today()?"Amen ✓":"Amen  +3 ⭐";$("mSave").textContent=saved()?"Saved ✓":"Save"};lab();
+  $("mBack").onclick=closeMsg;$("mNext").onclick=()=>openMsg(t,(k+1)%3);
+  $("mAmen").onclick=()=>{if(S.msgRead[id]!==today()){S.msgRead[id]=today();S.msgDay=today();addPts(3,"Hold on to that today.");save();renderHeader();milestones();lab()}else closeMsg()};
+  $("mSave").onclick=()=>{if(saved())S.msgSaved=S.msgSaved.filter(x=>x!==id);else S.msgSaved.unshift(id);save();lab()};
+  $("mShare").onclick=async()=>{const txt=`${m[0]}\n\n“${m[1]}” (${m[2]})\n\n${m[3]}`;
+    try{if(navigator.share)await navigator.share({text:txt});else{await navigator.clipboard.writeText(txt);toast("Message copied")}}catch(e){if(e.name!=="AbortError")toast("Couldn't share from here")}};
+  scrollTo(0,0);
+}
+const msgClick=e=>{const b=e.target.closest("[data-msg]");if(b){const [t,k]=b.dataset.msg.split(",").map(Number);openMsg(t,k)}};
+$("msgToday").onclick=msgClick;
+$("growMenu").onclick=e=>{msgClick(e);
+  const f=e.target.closest("[data-feel]"),tp=e.target.closest("[data-topic]");
+  const i=f?TOPICS.findIndex(x=>x.id===f.dataset.feel):tp?+tp.dataset.topic:-1;
+  if(i>=0){/* first unread, otherwise the one read longest ago */
+    const o=[0,1,2].sort((a,b)=>(S.msgRead[mid(i,a)]||"").localeCompare(S.msgRead[mid(i,b)]||""));openMsg(i,o[0])}
+  const a=e.target.closest("[data-ans]"),d=e.target.closest("[data-pdel]");
+  if(a){const p=S.prayers.find(x=>String(x.id)===a.dataset.ans);if(p){p.ans=today();save();renderGrow();confetti(40);toast("Praise God! Moved to answered prayers.")}}
+  if(d){dialog({title:"Remove this prayer?",ok:"Remove",cancel:"Keep"}).then(y=>{if(y){S.prayers=S.prayers.filter(x=>String(x.id)!==d.dataset.pdel);save();renderGrow()}})}
+};
+$("prayForm").onsubmit=e=>{e.preventDefault();const v=$("prayIn").value.trim();if(!v)return;S.prayers.unshift({id:Date.now(),t:v,on:today(),ans:""});$("prayIn").value="";save();renderGrow()};
+
+/* ================= LAMP & SKY ================= */
+function lampSVG(id){return `<svg class="lamp" id="${id}" viewBox="0 0 150 130" aria-hidden="true"><defs><radialGradient id="${id}g"><stop offset="0" stop-color="#ffd98a" stop-opacity=".85"/><stop offset=".45" stop-color="#f3a94b" stop-opacity=".28"/><stop offset="1" stop-color="#f3a94b" stop-opacity="0"/></radialGradient></defs>
+ <circle class="glow" cx="122" cy="44" r="60" fill="url(#${id}g)"/>
+ <path d="M30 84c-14-14-28-2-20 10 5 8 16 8 24 4" fill="none" stroke="#8f4f33" stroke-width="7" stroke-linecap="round"/>
+ <path d="M26 92c0-14 18-20 40-20 26 0 38-4 50-14 6-4 14 0 12 8-6 28-26 46-60 46-26 0-42-8-42-20z" fill="#b5683f"/>
+ <path d="M26 92c0-14 18-20 40-20 26 0 38-4 50-14 3-2 6-2 8-1-9 16-26 24-54 24-20 0-36 3-44 11z" fill="#d08a58"/>
+ <ellipse cx="66" cy="80" rx="15" ry="4" fill="#5d2f1f"/><path d="M50 111h34l5 9H45z" fill="#8f4f33"/>
+ <g class="flame"><path d="M122 58c-13-9-8-23 1-40 7 15 15 29-1 40z" fill="#f59b33"/><path d="M122 57c-7-5-4-14 1-23 4 8 7 17-1 23z" fill="#ffe9ae"/></g>
+ <path class="smoke" d="M122 54c-6-8 6-12 0-20s6-12 0-20" fill="none" stroke="#b9b2a6" stroke-width="2" stroke-linecap="round"/></svg>`}
+function setFlame(id,f){const l=$(id);if(!l)return;l.style.setProperty("--f",f<=0?0:.45+.55*f);l.classList.toggle("out",f<=0)}
+function skyStars(n){let h="";const r=i=>{const x=Math.sin(i*127.1+11.7)*43758.5453;return x-Math.floor(x)};
+  for(let i=0;i<Math.min(n,365);i++)h+=`<circle cx="${(212+r(i)*142).toFixed(1)}" cy="${(7+r(i+500)*175).toFixed(1)}" r="${(.7+r(i+900)*1.1).toFixed(1)}" opacity="${(.5+r(i+300)*.5).toFixed(2)}"/>`;return h}
+function renderSky(){
+  const read=!!S.days[today()],wrote=S.journal.some(j=>j.date===today());
+  const steps=[["Pray",S.prayed===today()],["Read",read],["Reflect",wrote],["Message",S.msgDay===today()]],n=steps.filter(s=>s[1]).length;
+  if(!$("heroLamp"))$("lampSlot").innerHTML=lampSVG("heroLamp");
+  setFlame("heroLamp",n/4);$("skyStars").innerHTML=skyStars(daysRead());
+  $("steps").innerHTML=steps.map(s=>`<span class="${s[1]?"ok":""}">${s[1]?"✓ ":""}${s[0]}</span>`).join("");
+  const d=daysRead();
+  $("skyLine").textContent=n===4?"Your lamp is burning bright today.":n?`${n} of 4 done. Keep feeding the flame.`:d?`${d} star${d===1?"":"s"} in your sky, one for every day you've read.`:"Read today to light your first star.";
+  const now=new Date(),st=addDays(now,-now.getDay());
+  $("week").innerHTML=["S","M","T","W","T","F","S"].map((l,i)=>{const k=key(addDays(st,i));return `<span class="${S.days[k]?"y":S.graced[k]?"g":""} ${k===today()?"t":""}"><i>${S.days[k]?"✓":""}</i>${l}</span>`}).join("");
+}
+function renderRoad(){const d=daysRead();let cur=0;ROAD.forEach((r,i)=>{if(d>=r[0])cur=i});const nx=ROAD[cur+1];
+  $("roadNext").textContent=nx?`${nx[0]-d} more reading day${nx[0]-d===1?"":"s"} to ${nx[1]}`:"You have walked the whole road.";
+  $("road").innerHTML=ROAD.map((r,i)=>`<li class="${i<cur?"past":i===cur?"here":"far"}"><b>${esc(r[1])}</b>${i<=cur?`<span>${esc(r[2])} <em>${esc(r[3])}</em></span>`:`<span>Day ${r[0]}</span>`}</li>`).join("")}
+
+/* ================= UPDATES ================= */
+const VER="4.0";
+let checking=0;
+async function checkUpdate(manual){
+  if(window.claude||location.protocol==="file:")return manual&&toast("You have the latest version");
+  if(!manual&&Date.now()-checking<6e5)return;checking=Date.now();
+  try{const t=await(await fetch("./",{cache:"reload"})).text(),m=t.match(/const VER="([\d.]+)"/);
+    if(m&&m[1]!==VER)$("upd").classList.add("on");else if(manual)toast("You have the latest version ✓")}
+  catch(e){if(manual)toast("You're offline. Try again when connected.")}
+}
+$("updBtn").onclick=()=>location.reload();$("checkBtn").onclick=()=>checkUpdate(true);
+
 /* ================= JOURNAL ================= */
 function renderJournal(){
   const q=$("search").value.toLowerCase();
@@ -771,12 +1342,13 @@ $("entries").onclick=async e=>{const id=e.target.dataset&&e.target.dataset.del;i
   if(await dialog({title:"Delete this reflection?",ok:"Delete",cancel:"Keep"})){const j=S.journal.find(x=>String(x.id)===id);if(j)dirty.add(mkey(j.date));S.journal=S.journal.filter(x=>String(x.id)!==id);save();renderJournal()}};
 
 /* ================= JOURNEY ================= */
-const MILESTONES=[{k:"d",n:1,l:"First day"},{k:"s",n:3,l:"3-day streak"},{k:"s",n:7,l:"Full week"},{k:"s",n:30,l:"30-day streak"},{k:"s",n:100,l:"100-day streak"},{k:"d",n:50,l:"50 days"},{k:"d",n:180,l:"Half a year"},{k:"c",n:100,l:"100 chapters"},{k:"c",n:500,l:"500 chapters"},{k:"c",n:1189,l:"A Bible's worth"},{k:"j",n:10,l:"10 reflections"},{k:"p",n:1,l:"Plan finished"}];
-function mval(m){return m.k==="s"?best():m.k==="c"?S.chapters:m.k==="j"?S.journal.length:m.k==="d"?daysRead():S.plansDone}
+const MILESTONES=[{k:"d",n:1,l:"First day"},{k:"s",n:3,l:"3-day streak"},{k:"s",n:7,l:"Full week"},{k:"s",n:30,l:"30-day streak"},{k:"s",n:100,l:"100-day streak"},{k:"d",n:50,l:"50 days"},{k:"d",n:180,l:"Half a year"},{k:"c",n:100,l:"100 chapters"},{k:"c",n:500,l:"500 chapters"},{k:"c",n:1189,l:"A Bible's worth"},{k:"j",n:10,l:"10 reflections"},{k:"p",n:1,l:"Plan finished"},{k:"g",n:10,l:"10 games won"},{k:"g",n:100,l:"100 games won"},{k:"m",n:10,l:"10 messages"},{k:"m",n:60,l:"Every message"}];
+function mval(m){return m.k==="s"?best():m.k==="c"?S.chapters:m.k==="j"?S.journal.length:m.k==="d"?daysRead():m.k==="g"?gamesWon():m.k==="m"?msgCount():S.plansDone}
+const gamesWon=()=>Object.values(S.wins).reduce((a,b)=>a+b,0);
 function renderJourney(){
   $("rankBig").textContent=rank(S.decades);const dr=daysRead();
   $("rankNext").textContent=`${10-dr%10} more day${10-dr%10===1?"":"s"} to “${rank(S.decades+1)}” · ${dr} days read`;
-  $("stStreak").textContent=streak();$("stBest").textContent=best();$("stDays").textContent=dr;$("stCh").textContent=S.chapters;$("stPts").textContent=S.earned;$("stShield").textContent=S.shields;
+  $("stStreak").textContent=streak();$("stBest").textContent=best();$("stDays").textContent=dr;$("stCh").textContent=S.chapters;$("stPts").textContent=S.earned;$("stShield").textContent=S.shields;$("stWins").textContent=gamesWon();$("stMsg").textContent=msgCount();$("stPray").textContent=S.prayers.filter(p=>p.ans).length;renderRoad();
   let h="";const now=new Date(),start=addDays(now,-(77+now.getDay()));
   for(let i=0;i<84;i++){const d=addDays(start,i),k=key(d);if(d>now&&k!==today()){h+='<i style="visibility:hidden"></i>';continue}
     h+=`<i class="${S.days[k]?"y":S.graced[k]?"g":""} ${k===today()?"t":""}"></i>`}
@@ -798,12 +1370,12 @@ $("resetBtn").onclick=async()=>{if(await dialog({title:"Erase everything?",text:
 
 /* ================= NAV ================= */
 function go(v){document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x.dataset.v===v));
-  document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-"+v));scrollTo(0,0);if(v==="play")closeGame();renderAll()}
+  document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-"+v));scrollTo(0,0);if(v==="play")closeGame();else{clearInterval(gameTimer);gameTimer=null}if(v==="grow")closeMsg();renderAll()}
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>go(b.dataset.v));
 document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
 function applyTheme(){document.body.dataset.theme=THEMES[S.theme]?S.theme:"parchment"}
-function renderAll(){renderToday();renderPlan();renderPlay();renderJournal();renderJourney()}
-document.addEventListener("visibilitychange",()=>{if(!document.hidden)renderAll()});
+function renderAll(){renderToday();renderPlan();renderPlay();renderGrow();renderJournal();renderJourney()}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){renderAll();checkUpdate()}});
 
 if(!S.planStart)S.planStart=today();
 applyTheme();renderAll();applyGrace();
@@ -811,7 +1383,11 @@ if(!S.name&&!daysRead()&&!S.updated){
   dialog({icon:"🪔",title:"Welcome to Lamp",html:`<p class="muted">“Thy word is a lamp unto my feet, and a light unto my path.” — Psalm 119:105</p><p>Your plan: <b>the whole Bible in a year</b>. Read daily to earn ⭐ points, unlock games and open a reward chest every 10 days.</p><p class="small muted">What should I call you?</p>`,input:"",placeholder:"Your name",ok:"Let's begin"})
   .then(n=>{if(n){S.name=n.trim();save();renderHeader()}});
 }
-initDB();
+else if(S.ver!==VER){
+  dialog({icon:"🪔",title:"Lamp has been updated",html:`<p>Your streak, points and journal are all here. New today:</p><ul class="news"><li><b>7 new games</b>, making 10 in all</li><li><b>Points for every win</b>, all day long</li><li><b>Grow</b>: 60 short messages on 20 topics, and a prayer list</li><li><b>A sky</b> that gains a star for every day you read</li></ul>`,ok:"Let's go"});
+}
+if(S.ver!==VER){S.ver=VER;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+initDB();checkUpdate();
 try{if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")&&!window.claude)navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
 </script>
 </body>
